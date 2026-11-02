@@ -23,6 +23,8 @@
 
 #include <KactusAPI/include/FileInterface.h>
 
+#include <common/KactusUtils.h>
+
 #include <QFileInfo>
 #include <QMimeData>
 #include <QProcessEnvironment>
@@ -174,6 +176,10 @@ QVariant FilesModel::data(QModelIndex const& index, int role) const
             }
         }
 	}
+    else if (role == Qt::DecorationRole && index.column() == FileColumns::PATH_COLUMN)
+    {
+        return QIcon(":/icons/common/graphics/opened-folder.png");
+    }
     else if (role == Qt::ToolTipRole)
     {
         if (index.column() == FileColumns::DESCRIPTION)

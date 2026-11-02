@@ -73,6 +73,29 @@ public:
 	 */
 	virtual void setModelData(QWidget* editor, QAbstractItemModel* model, const QModelIndex& index) const;
 
+    /*!
+     *  Handle mouse events on items. A click on the file picker icon in the file path column requests a
+     *  file to be browsed for the item.
+     *
+     *    @param [in] event   The event to handle.
+     *    @param [in] model   The model containing the item.
+     *    @param [in] option  Style options of the item.
+     *    @param [in] index   Model index identifying the item.
+     *
+     *    @return True, if the event was handled, otherwise false.
+     */
+    bool editorEvent(QEvent* event, QAbstractItemModel* model, QStyleOptionViewItem const& option,
+        QModelIndex const& index) override;
+
+signals:
+
+    /*!
+     *  Emitted when the file picker icon of a file path cell is clicked.
+     *
+     *    @param [in] index   Model index of the clicked file path cell.
+     */
+    void browseFilePath(QModelIndex const& index);
+
 protected:
 
     //! Gets the descriptions column.
@@ -86,6 +109,18 @@ private slots:
 	void commitAndCloseEditor();
 
 private:
+
+    /*!
+     *  Check if the given position is on the file picker icon of a file path cell.
+     *
+     *    @param [in] position    The position to check.
+     *    @param [in] option      Style options of the item.
+     *    @param [in] index       Model index identifying the item.
+     *
+     *    @return True, if the position is on the icon, otherwise false.
+     */
+    bool isOnFilePickerIcon(QPoint const& position, QStyleOptionViewItem const& option,
+        QModelIndex const& index) const;
 
 	Document::Revision revision_;
 };

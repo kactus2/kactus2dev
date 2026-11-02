@@ -15,8 +15,11 @@
 
 #include <common/widgets/listManager/listeditor.h>
 
+#include <QApplication>
 #include <QComboBox>
 #include <QLineEdit>
+#include <QMouseEvent>
+#include <QStyle>
 #include <QTextEdit>
 
 //-----------------------------------------------------------------------------
@@ -108,6 +111,55 @@ void FilesDelegate::setModelData(QWidget* editor, QAbstractItemModel* model, QMo
     {
         MultilineDescriptionDelegate::setModelData(editor, model, index);
     }
+}
+
+//-----------------------------------------------------------------------------
+// Function: FilesDelegate::editorEvent()
+//-----------------------------------------------------------------------------
+bool FilesDelegate::editorEvent(QEvent* event, QAbstractItemModel* model, QStyleOptionViewItem const& option,
+    QModelIndex const& index)
+{
+    if (index.column() == FileColumns::PATH_COLUMN &&
+        (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonRelease ||
+        event->type() == QEvent::MouseButtonDblClick))
+    {
+        auto mouseEvent = static_cast<QMouseEvent*>(event);
+        if (mouseEvent->button() == Qt::LeftButton && isOnFilePickerIcon(mouseEvent->pos(), option, index))
+        {
+            if (event->type() == QEvent::MouseButtonRelease)
+            {
+                emit browseFilePath(index);
+            }
+
+            // Consume all clicks on the icon, so that they do not open the line editor.
+            return true;
+        }
+    }
+
+    return MultilineDescriptionDelegate::editorEvent(event, model, option, index);
+}
+
+//-----------------------------------------------------------------------------
+// Function: FilesDelegate::isOnFilePickerIcon()
+//-----------------------------------------------------------------------------
+bool FilesDelegate::isOnFilePickerIcon(QPoint const& position, QStyleOptionViewItem const& option,
+    QModelIndex const& index) const
+{
+    // Fill the item options from the model data. If the model returns an icon for the decoration role,
+    // the HasDecoration feature flag is set.
+    QStyleOptionViewItem itemOption(option);
+    initStyleOption(&itemOption, index);
+
+    // The click cannot be on the icon if the cell has no icon
+    if (!(itemOption.features & QStyleOptionViewItem::HasDecoration))
+    {
+        return false;
+    }
+
+    auto style = itemOption.widget ? itemOption.widget->style() : QApplication::style();
+    QRect iconRect = style->subElementRect(QStyle::SE_ItemViewItemDecoration, &itemOption, itemOption.widget);
+
+    return iconRect.contains(position);
 }
 
 //-----------------------------------------------------------------------------

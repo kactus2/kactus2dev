@@ -17,11 +17,13 @@
 #include <KactusAPI/include/FileInterface.h>
 
 #include <IPXACTmodels/Component/Component.h>
+#include <IPXACTmodels/generaldeclarations.h>
 
 #include <QVBoxLayout>
 
 #include <QStringList>
 #include <QFileDialog>
+#include <QFileInfo>
 
 //-----------------------------------------------------------------------------
 // Function: fileseditor::FilesEditor()
@@ -59,7 +61,11 @@ availableFiles_(availableFiles)
 	view_.setItemsDraggable(true);
 
 	// set the delegate to provide editors
-	view_.setItemDelegate(new FilesDelegate(component->getRevision(), this));
+    auto delegate = new FilesDelegate(component->getRevision(), this);
+    view_.setItemDelegate(delegate);
+
+    connect(delegate, SIGNAL(browseFilePath(QModelIndex const&)),
+        this, SLOT(onBrowseFilePath(QModelIndex const&)), Qt::UniqueConnection);
 
 	connect(&view_, SIGNAL(addItemByBrowsing()), this, SLOT(onAddFiles()), Qt::UniqueConnection);
     connect(&view_, SIGNAL(addItem(const QModelIndex&)),
@@ -109,4 +115,41 @@ void FilesEditor::onAddFiles()
     {
 		model_.onAddItem(QModelIndex(), file);
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Function: fileseditor::onBrowseFilePath()
+//-----------------------------------------------------------------------------
+void FilesEditor::onBrowseFilePath(QModelIndex const& index)
+{
+    if (!index.isValid())
+    {
+        return;
+    }
+
+    QString xmlPath = handler_->getPath(component_->getVlnv());
+
+    // Start browsing from the location of the current file, if it exists.
+    QString startPath = xmlPath;
+    QString currentPath = index.data(Qt::EditRole).toString();
+    if (!currentPath.isEmpty())
+    {
+        QString absolutePath = General::getAbsolutePath(xmlPath, currentPath);
+        if (!absolutePath.isEmpty())
+        {
+            startPath = absolutePath;
+        }
+    }
+
+    QString selectedFile = QFileDialog::getOpenFileName(this, tr("Select file"), startPath);
+    if (selectedFile.isEmpty())
+    {
+        return;
+    }
+
+    QString relativePath = General::getRelativePath(xmlPath, selectedFile);
+    if (!relativePath.isEmpty())
+    {
+        model_.setData(index, relativePath, Qt::EditRole);
+    }
 }

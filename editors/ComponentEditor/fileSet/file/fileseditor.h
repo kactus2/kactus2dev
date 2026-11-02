@@ -89,6 +89,13 @@ private slots:
 	//! Handler for addFilesButton clicked() signal.
 	void onAddFiles();
 
+    /*!
+     *  Browse for a new file path for the given file.
+     *
+     *    @param [in] index   Model index of the file path cell to change.
+     */
+    void onBrowseFilePath(QModelIndex const& index);
+
 private:
 	
 	//! No copying. No Assignment.
