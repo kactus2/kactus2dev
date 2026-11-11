@@ -43,6 +43,16 @@ private:
 	ValueFormatter& operator=(ValueFormatter const& rhs);
 
     /*!
+     *  Format the given integer in the given base. Values up to 64 unsigned bits are supported.
+     *
+     *    @param [in] value   The decimal value to format.
+     *    @param [in] base    The base to use in formatting.
+     *
+     *    @return The value in the given base without a base prefix.
+     */
+    QString formatInteger(QString const& value, int base) const;
+
+    /*!
      *  Format the given array.
      *
      *    @param [in] arrayValue  The array to be formatted.

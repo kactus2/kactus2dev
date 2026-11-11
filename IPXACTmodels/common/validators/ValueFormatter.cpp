@@ -35,20 +35,36 @@ QString ValueFormatter::format(QString const& value, int base) const
 
     else if (base == 2)
     {
-        return QStringLiteral("'b") % QString::number(value.toLongLong(), 2);
+        return QStringLiteral("'b") % formatInteger(value, 2);
     }
     else if (base == 8)
     {
-        return QStringLiteral("'o") % QString::number(value.toLongLong(), 8);
+        return QStringLiteral("'o") % formatInteger(value, 8);
     }
     else if (base == 16)
     {
-        return QStringLiteral("'h") % QString::number(value.toLongLong(), 16);
+        return QStringLiteral("'h") % formatInteger(value, 16);
     }
     else
     {
         return value;
     }
+}
+
+//-----------------------------------------------------------------------------
+// Function: ValueFormatter::formatInteger()
+//-----------------------------------------------------------------------------
+QString ValueFormatter::formatInteger(QString const& value, int base) const
+{
+    bool isSigned = false;
+    const qlonglong signedValue = value.toLongLong(&isSigned);
+    if (isSigned)
+    {
+        return QString::number(signedValue, base);
+    }
+
+    // Values above the signed range are valid up to 64 bits.
+    return QString::number(value.toULongLong(), base);
 }
 
 //-----------------------------------------------------------------------------

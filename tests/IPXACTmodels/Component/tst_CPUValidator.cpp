@@ -665,9 +665,9 @@ void tst_CPUValidator::testRegionIsContainedWithinAddressSpace2022_data()
         "5" << false;
 
     QTest::newRow("Region with a long offset is not contained within a small address space")
-        << "4000000000000000000000" << "5" << "5" << false;
+        << "4000000000000000000" << "5" << "5" << false;
     QTest::newRow("Region with a long range is not contained within a small address space")
-        << "0" << "4000000000000000000000" << "5" << false;
+        << "0" << "4000000000000000000" << "5" << false;
 }
 
 //-----------------------------------------------------------------------------

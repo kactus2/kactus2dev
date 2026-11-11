@@ -371,9 +371,16 @@ QString SystemVerilogExpressionParser::solveRPN(QVector<QStringView> rpn, bool* 
         }
     }
 
+    const bool resultIsValid = result.size() <= 1 && result.contains(QLatin1String("x")) == false && isWellFormed && ternaryCount == 0;
+
     if (validExpression != nullptr)
     {
-        *validExpression = (isWellFormed && result.contains(QLatin1String("x")) == false && ternaryCount == 0);
+        *validExpression = resultIsValid;
+    }
+
+    if (!resultIsValid)
+    {
+        return QStringLiteral("x");
     }
 
     return result.join(QString());
@@ -682,12 +689,19 @@ QString SystemVerilogExpressionParser::parseConstant(QStringView token) const
 
     bool valid = false;
     const qlonglong value = formattedToken.toLongLong(&valid, base);
-    if (valid == false)
+    if (valid)
     {
-        return QStringLiteral("x");
+        return QString::number(value);
     }
 
-    return QString::number(value);
+    // Try converting to unsigned long, if the previous failed
+    const qulonglong unsignedValue = formattedToken.toULongLong(&valid, base);
+    if (valid)
+    {
+        return QString::number(unsignedValue);
+    }
+
+    return QStringLiteral("x");
 }
 
 //-----------------------------------------------------------------------------

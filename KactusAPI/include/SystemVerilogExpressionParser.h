@@ -80,7 +80,8 @@ protected:
      *
      *    @param [in] token   The constant to parse.
      *
-     *    @return The decimal value of the constant or the given string.
+     *    @return The decimal value of the constant or the given string. An integer that does not fit
+     *            in 64 bits evaluates to unknown (x).
      */
     QString parseConstant(QStringView token) const;
 

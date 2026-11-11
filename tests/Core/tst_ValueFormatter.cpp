@@ -70,6 +70,17 @@ void tst_ValueFormatter::testFormatValue_data()
     QTest::newRow("Base of 16 in array {10,16} is formatted to hexadecimal array {a,10}") << "{10,16}" << 16 <<
         "{'ha,'h10}";
 
+    QTest::newRow("Largest signed 64-bit value is formatted to hexadecimal") << "9223372036854775807" << 16 <<
+        "'h7fffffffffffffff";
+    QTest::newRow("Value with the 64-bit sign bit is formatted to hexadecimal") << "9223372036854775808" << 16 <<
+        "'h8000000000000000";
+    QTest::newRow("Largest unsigned 64-bit value is formatted to hexadecimal") << "18446744073709551615" << 16 <<
+        "'hffffffffffffffff";
+    QTest::newRow("Largest unsigned 64-bit value is formatted to octal") << "18446744073709551615" << 8 <<
+        "'o1777777777777777777777";
+    QTest::newRow("Value with the 64-bit sign bit is formatted to binary") << "9223372036854775808" << 2 <<
+        "'b1000000000000000000000000000000000000000000000000000000000000000";
+
     QTest::newRow("Base of ten in array '{10,16} is formatted to decimal array {10,16}") << "'{10,16}" << 10 <<
         "{10,16}";
 }

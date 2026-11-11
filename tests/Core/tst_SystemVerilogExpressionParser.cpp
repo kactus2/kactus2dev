@@ -237,6 +237,35 @@ void tst_SystemVerilogExpressionParser::testParseConstant_data()
         << "'o1_0" << "8" << true;
     QTest::newRow("Octal number with multiple underscores should evaluate to decimal without underscores") 
         << "'o1_0_0" << "64" << true;
+
+    //! 64-bit values.
+    QTest::newRow("Hexadecimal number with 15 digits") << "'hFFFFFFFFFFFFFFF" << "1152921504606846975" << true;
+    QTest::newRow("Hexadecimal number with 16 digits") << "'h1000000000000000" << "1152921504606846976" << true;
+    QTest::newRow("Hexadecimal number below the sign bit") << "'h7FFFFFFFFFFFF000" << "9223372036854771712" << true;
+    QTest::newRow("Hexadecimal number with the sign bit") << "'h8000000000000000" << "9223372036854775808" << true;
+    QTest::newRow("Largest 64-bit hexadecimal number") << "'hFFFFFFFFFFFFFFFF" << "18446744073709551615" << true;
+    QTest::newRow("Largest 64-bit hexadecimal number with size") 
+        << "64'hFFFFFFFFFFFFFFFF" << "18446744073709551615" << true;
+    QTest::newRow("Largest 64-bit hexadecimal number with underscores") 
+        << "'hFFFF_FFFF_FFFF_FFFF" << "18446744073709551615" << true;
+    QTest::newRow("Hexadecimal number with leading zeros beyond 16 digits") 
+        << "'h00000000000000000001" << "1" << true;
+    QTest::newRow("Hexadecimal number over 64 bits is unknown") << "'h10000000000000000" << "x" << false;
+
+    QTest::newRow("Largest 64-bit decimal number") << "18446744073709551615" << "18446744073709551615" << true;
+    QTest::newRow("Decimal number over 64 bits is unknown") << "18446744073709551616" << "x" << false;
+
+    QTest::newRow("Largest 64-bit binary number") 
+        << "'b1111111111111111111111111111111111111111111111111111111111111111" << "18446744073709551615" << true;
+    QTest::newRow("Binary number over 64 bits is unknown") 
+        << "'b10000000000000000000000000000000000000000000000000000000000000000" << "x" << false;
+
+    QTest::newRow("Largest 64-bit octal number") << "'o1777777777777777777777" << "18446744073709551615" << true;
+    QTest::newRow("Octal number over 64 bits is unknown") << "'o2000000000000000000000" << "x" << false;
+
+    //! Terms without an operator.
+    QTest::newRow("Two constants without an operator is unknown") << "1 2" << "x" << false;
+    QTest::newRow("Hexadecimal number followed by a constant is unknown") << "'h10 0" << "x" << false;
 }
 
 //-----------------------------------------------------------------------------
