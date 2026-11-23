@@ -1667,6 +1667,8 @@ void HWDesignDiagram::copyPortMapsAndPhysicalPorts(QSharedPointer<Component> sou
     }
     else
     {
+        // Give diagram resolver context of instance in design and its corresponding component
+        diagramResolver_->setContext(sourceComponent, sourceInstanceItem->getComponentInstance());
         sourceView = getActiveViewOf(sourceInstanceItem);
     }
 
@@ -1680,8 +1682,6 @@ void HWDesignDiagram::copyPortMapsAndPhysicalPorts(QSharedPointer<Component> sou
     VLNV abstractionVLNV = *sourceAbstraction->getAbstractionRef();
     QSharedPointer<AbstractionDefinition const> absDef =
         getLibraryInterface()->getModelReadOnly(abstractionVLNV).staticCast<AbstractionDefinition const>();
-
-    diagramResolver_->setContext(sourceComponent);
 
     General::InterfaceMode mode = target->getBusInterface()->getInterfaceMode();
     QStringList reservedNames = target->getOwnerComponent()->getPortNames();

@@ -20,6 +20,7 @@ class ExpressionParser;
 class ComponentParameterFinder;
 class AdHocItem;
 class Component;
+class ComponentInstance;
 class ExpressionFormatter;
 class MultipleParameterFinder;
 class ListParameterFinder;
@@ -46,7 +47,13 @@ public:
 	//! The destructor.
     ~DesignDiagramResolver() = default;
 
-    void setContext(QSharedPointer<Component const> component);
+    /*!
+     *  Set the context for the diagram resolver, i.e. tell it where to look for parameters.
+     *
+     *    @param [in] component   The selected component for context. Looks for parameters in the component, usually corresponding component of instance in a design.
+     *    @param [in] instance    Optional instance for context. Finds parameter values overridden using configurable element values of design component instance.
+     */
+    void setContext(QSharedPointer<Component const> component, QSharedPointer<ComponentInstance const> instance = nullptr);
 
     QString parseToConstant(QString const& expression) const;
 

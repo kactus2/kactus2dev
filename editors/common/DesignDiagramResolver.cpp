@@ -13,6 +13,7 @@
 
 #include <KactusAPI/include/IPXactSystemVerilogParser.h>
 #include <KactusAPI/include/ComponentParameterFinder.h>
+#include <KactusAPI/include/ComponentInstanceParameterFinder.h>
 #include <KactusAPI/include/ExpressionFormatter.h>
 #include <KactusAPI/include/MultipleParameterFinder.h>
 #include <KactusAPI/include/ListParameterFinder.h>
@@ -38,13 +39,21 @@ DesignDiagramResolver::DesignDiagramResolver(QSharedPointer<ListParameterFinder>
 //-----------------------------------------------------------------------------
 // Function: DesignDiagramResolver::setContext()
 //-----------------------------------------------------------------------------
-void DesignDiagramResolver::setContext(QSharedPointer<Component const> component)
+void DesignDiagramResolver::setContext(QSharedPointer<Component const> component, QSharedPointer<ComponentInstance const> instance /*= nullptr*/)
 {
     designAndInstanceParameterFinder_->removeAllFinders();
-
-    QSharedPointer<ComponentParameterFinder> newParameterFinder(new ComponentParameterFinder(component));
     designAndInstanceParameterFinder_->addFinder(designParameterFinder_);
-    designAndInstanceParameterFinder_->addFinder(newParameterFinder);
+
+    if (instance)
+    {
+        QSharedPointer<ComponentInstanceParameterFinder> instanceParamFinder(new ComponentInstanceParameterFinder(instance, component));
+        designAndInstanceParameterFinder_->addFinder(instanceParamFinder);
+    }
+    else
+    {
+        QSharedPointer<ComponentParameterFinder> newParameterFinder(new ComponentParameterFinder(component));
+        designAndInstanceParameterFinder_->addFinder(newParameterFinder);    
+    }
 }
 
 //-----------------------------------------------------------------------------
