@@ -160,88 +160,84 @@ void ImportEditor::applyFileSetChoice()
     }
 
     auto currentFileSetSelection = addToFilesetWidget_->currentSelection();
-
-    // If new file set and file is to be created
-    if (!existingFileSet_ || (currentFileSetSelection.isEmpty() == false && currentFileSetSelection.compare(existingFileSet_->name()) != 0))
+    if (currentFileSetSelection.isEmpty() || selectedSourceFile_.isEmpty())
     {
-        QSharedPointer<FileSet> newFileSet(new FileSet(currentFileSetSelection));
+        return;
+    }
 
+    // Use the selected file set if the component already has it, otherwise create it.
+    QSharedPointer<FileSet> targetFileSet = importComponent_->getFileSet(currentFileSetSelection);
+    if (!targetFileSet)
+    {
+        targetFileSet = QSharedPointer<FileSet>(new FileSet(currentFileSetSelection));
+        importComponent_->getFileSets()->append(targetFileSet);
+        createdFileSet_ = targetFileSet;
+    }
+
+    // Add the file only if it is not already in the file set.
+    if (targetFileSet->contains(selectedSourceFile_) == false)
+    {
         QSharedPointer<File> newFile(new File());
         newFile->setName(selectedSourceFile_);
 
         QSettings settings;
         newFile->setFileTypes(settings);
 
-        newFileSet->addFile(newFile);
-
-        importComponent_->getFileSets()->append(newFileSet);
-        createdFileSet_ = newFileSet;
+        targetFileSet->addFile(newFile);
+        addedFile_ = newFile;
     }
 
-    // Add reference to file set in created component instantiation
-    if (currentFileSetSelection.isEmpty() == false)
+    // Find out which component instantiation is new and add file set ref to it
+    auto origInstantiationNames = Search::getNames(component_->getComponentInstantiations());
+
+    for (auto const& importComponentCompInstantiation : *importComponent_->getComponentInstantiations())
     {
-        // Find out which component instantiation is new and add file set ref to it
-        auto origInstantiationNames = Search::getNames(component_->getComponentInstantiations());
-        auto newInstantiations = importComponent_->getComponentInstantiations();
-
-        for (auto const& importComponentCompInstantiation : *importComponent_->getComponentInstantiations())
+        if (origInstantiationNames.contains(importComponentCompInstantiation->name()))
         {
-            if (origInstantiationNames.contains(importComponentCompInstantiation->name()))
-            {
-                continue;
-            }
-
-            auto fileSetRefsAsStrings = importComponentCompInstantiation->getFileSetReferenceStrings();
-
-            if (!fileSetRefsAsStrings.contains(currentFileSetSelection))
-            {
-                QSharedPointer<FileSetRef> newFileSetRef(new FileSetRef());
-                newFileSetRef->setReference(currentFileSetSelection);
-                importComponentCompInstantiation->getFileSetReferences()->append(newFileSetRef);
-            }
-
-            break; // should be max one new instantiation
+            continue;
         }
+
+        auto fileSetRefsAsStrings = importComponentCompInstantiation->getFileSetReferenceStrings();
+
+        if (!fileSetRefsAsStrings.contains(currentFileSetSelection))
+        {
+            QSharedPointer<FileSetRef> newFileSetRef(new FileSetRef());
+            newFileSetRef->setReference(currentFileSetSelection);
+            importComponentCompInstantiation->getFileSetReferences()->append(newFileSetRef);
+            addedFileSetRef_ = newFileSetRef;
+        }
+
+        break; // should be max one new instantiation
     }
 }
 
 void ImportEditor::clearFileSetSelections()
 {
-    QString fileSetRefToRemove;
-
-    // remove created file set if there is one
+    // Remove created file set, or the file added to an existing file set.
     if (createdFileSet_)
     {
-        fileSetRefToRemove = createdFileSet_->name();
         importComponent_->getFileSets()->removeOne(createdFileSet_);
         createdFileSet_.clear();
     }
-    else if (existingFileSet_)
+    else if (addedFile_)
     {
-        fileSetRefToRemove = existingFileSet_->name();
+        for (auto const& fileSet : *importComponent_->getFileSets())
+        {
+            fileSet->getFiles()->removeOne(addedFile_);
+        }
     }
 
-    // Find out which component instantiation is new and remove file set reference from it
-    auto origInstantiationNames = Search::getNames(component_->getComponentInstantiations());
-    auto newInstantiations = importComponent_->getComponentInstantiations();
+    addedFile_.clear();
 
-    for (auto it = newInstantiations->begin(); it != newInstantiations->end(); ++it)
+    // Remove the file set reference added to the new component instantiation.
+    if (addedFileSetRef_)
     {
-        if (origInstantiationNames.contains((*it)->name()) == false)
+        for (auto const& instantiation : *importComponent_->getComponentInstantiations())
         {
-            // Remove file set reference from instantiation
-            auto fileSetReferences = (*it)->getFileSetReferences();
-
-            auto foundIt = std::find_if(fileSetReferences->begin(), fileSetReferences->end(),
-                [&fileSetRefToRemove](QSharedPointer<FileSetRef> ref) { return ref->getReference() == fileSetRefToRemove; });
-
-            if (foundIt != fileSetReferences->end())
-                fileSetReferences->erase(foundIt);
-            
-            // Should be just one new instantiation
-            break;
+            instantiation->getFileSetReferences()->removeOne(addedFileSetRef_);
         }
+
+        addedFileSetRef_.clear();
     }
 }
 
@@ -251,12 +247,11 @@ void ImportEditor::clearFileSetSelections()
 void ImportEditor::onFileSelected(QString const& filePath, QSharedPointer<FileSet> fileSet)
 {
     selectedSourceFile_ = filePath;
-    existingFileSet_ = fileSet;
 
     // Preselect file set, if file is already in the file set
-    if (existingFileSet_)
+    if (fileSet)
     {
-        addToFilesetWidget_->selectDefaultFileSet(existingFileSet_->name());
+        addToFilesetWidget_->selectDefaultFileSet(fileSet->name());
     }
 
     onRefresh();
@@ -306,8 +301,19 @@ void ImportEditor::onBrowseFile()
                 fileSelector_->addItem(relativePath);
             }
 
+            // Find the file set the file already belongs to, if any.
+            QSharedPointer<FileSet> containingFileSet;
+            for (auto const& fileSet : *component_->getFileSets())
+            {
+                if (fileSet->contains(relativePath))
+                {
+                    containingFileSet = fileSet;
+                    break;
+                }
+            }
+
             fileSelector_->selectFile(relativePath);
-            onFileSelected(relativePath, QSharedPointer<FileSet>());
+            onFileSelected(relativePath, containingFileSet);
         }
     }
 }

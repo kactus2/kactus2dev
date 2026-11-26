@@ -23,7 +23,9 @@
 #include <QWidget>
 #include <QComboBox>
 
+class File;
 class FileSet;
+class FileSetRef;
 class Component;
 class FileSelector;
 class ImportRunner;
@@ -201,9 +203,6 @@ private:
     //! Top-level source file relative path from component XML file.
     QString selectedSourceFile_;
 
-	//! The file set where the selectedSourceFile_ belongs to, if it already belonged to a file set.
-	QSharedPointer<FileSet> existingFileSet_;
-
 	//! Editor for the imported ports.
 	PortsImportSummaryEditor* portEditor_;
 
@@ -236,6 +235,12 @@ private:
 
     //! File set that was created and added to component.
     QSharedPointer<FileSet> createdFileSet_;
+
+    //! File that was added to an existing file set.
+    QSharedPointer<File> addedFile_;
+
+    //! File set reference that was added to the new component instantiation.
+    QSharedPointer<FileSetRef> addedFileSetRef_;
 
     //! The available component views.
     QSharedPointer<QList<QSharedPointer<View> > > componentViews_;
