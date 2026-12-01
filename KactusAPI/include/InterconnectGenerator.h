@@ -286,6 +286,15 @@ namespace InterconnectGeneration
         std::string getLogicalPortName(QSharedPointer<Component> comp, QString busName, QString physicalName) const;
 
         /*!
+         *  Creates the interconnect component port name for a logical signal, removing any underscores, e.g. AW_ADDR -> awaddr.
+         *
+         *  @param [in] logicalName  Name of the logical signal.
+         *
+         *  @return The new interconnect port name.
+         */
+        std::string createIcnPortName(std::string const& logicalName) const;
+
+        /*!
          *  Gets the width bounds from the abstraction layer for a logical port.
          *
          *  @param [in] logicalName  Logical port name.

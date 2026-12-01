@@ -383,13 +383,11 @@ void InterconnectRTLWriter::writeSignalAssignments(QTextStream& stream, QString 
             continue;
         }
 
-        for (QString const& port : ports) {
+        for (QString const& port : ports)
+        {
+            auto trimmedPort = port.split("_").join(""); // port name set by generator to e.g. awaddr, not aw_addr (for axi)
             if (compPort->getDirection() != DirectionTypes::IN &&
-                (compPort->name().endsWith("_" + port) ||
-                 compPort->name().endsWith("_" + port + "_in")  ||
-                 compPort->name().endsWith("_" + port + "_out") ||
-                 compPort->name().endsWith("_" + port + "_i")   ||
-                 compPort->name().endsWith("_" + port + "_o"))) {
+                (compPort->name().endsWith("_" + trimmedPort))) {
 
                 if (isInit) {
                     stream << indent() << "assign " << initBus << "[" << index << "]." << port;
@@ -406,16 +404,14 @@ void InterconnectRTLWriter::writeSignalAssignments(QTextStream& stream, QString 
     for (QSharedPointer<Port> compPort : component_->getPortsMappedInInterface(busName)) {
 
         if (!compPort) {
-            return;
+            continue;
         }
 
-        for (QString port : ports) {
+        for (QString port : ports)
+        {
+            auto trimmedPort = port.split("_").join("");
             if (compPort->getDirection() == DirectionTypes::IN &&
-                (compPort->name().endsWith("_" + port) ||
-                 compPort->name().endsWith("_" + port + "_in")  ||
-                 compPort->name().endsWith("_" + port + "_out") ||
-                 compPort->name().endsWith("_" + port + "_i")   ||
-                 compPort->name().endsWith("_" + port + "_o"))) {
+                (compPort->name().endsWith("_" + trimmedPort))) {
 
                 if (isInit) {
                     stream << indent() << "assign " << compPort->name();

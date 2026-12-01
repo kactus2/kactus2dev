@@ -225,28 +225,28 @@ namespace InterconnectGeneration
         QString clkPort_;
         QString rstPort_;
 
-        //! Based on ports defined in 'axi/src/axi_intf.sv'
+        //! Based on interface 'AXI_BUS' defined in 'axi/src/axi_intf.sv'
         QStringList axiPorts_ = {
             // Write address channel
             "aw_id", "aw_addr", "aw_len", "aw_size", "aw_burst", "aw_lock", "aw_cache",
-            "aw_prot", "aw_qos", "aw_region", "aw_atop", "aw_user", "aw_writetoken", "aw_readpointer",
+            "aw_prot", "aw_qos", "aw_region", "aw_atop", "aw_user", "aw_valid", "aw_ready",
 
             // Write data channel
-            "w_data", "w_strb", "w_last", "w_user", "w_writetoken", "w_readpointer",
+            "w_data", "w_strb", "w_last", "w_user", "w_valid", "w_ready",
 
             // Write response channel
-            "b_id", "b_resp", "b_user", "b_writetoken", "b_readpointer",
+            "b_id", "b_resp", "b_user", "b_valid", "b_ready",
 
             // Read address channel
             "ar_id", "ar_addr", "ar_len", "ar_size", "ar_burst", "ar_lock", "ar_cache",
-            "ar_prot", "ar_qos", "ar_region", "ar_user", "ar_writetoken", "ar_readpointer",
+            "ar_prot", "ar_qos", "ar_region", "ar_user", "ar_valid", "ar_ready",
 
             // Read data channel
-            "r_id", "r_data", "r_resp", "r_last", "r_user", "r_writetoken", "r_readpointer"
+            "r_id", "r_data", "r_resp", "r_last", "r_user", "r_valid", "r_ready"
         };
 
 
-        //! Based on ports defined in 'axi/src/axi_intf.sv'
+        //! Based on interface 'AXI_LITE' defined in 'axi/src/axi_intf.sv'
         QStringList axiLitePorts_ = {
             // Write address channel
             "aw_addr", "aw_prot", "aw_valid", "aw_ready",

@@ -549,7 +549,7 @@ void Generator::createPortMaps(std::string modeString, QSharedPointer<BusInterfa
                     
                 if (logicalName == portMapName)
                 {
-                    std::string newName = prefix_ + portMap->getPhysicalPort()->name_.toStdString();
+                    std::string newName = createIcnPortName(logicalName);
 
                     QSharedPointer<PartSelect> partSelect = portMap->getPhysicalPort()->partSelect_;
                     QSharedPointer<Range> range = portMap->getLogicalPort()->range_;
@@ -614,7 +614,7 @@ void Generator::createPhysPorts(QSharedPointer<Component> comp, QString busName,
         }
 
         QSharedPointer<Port> newPort(new Port(*port));
-        newPort->setName(QString::fromStdString(prefix_) + newPort->name());
+        newPort->setName(QString::fromStdString(createIcnPortName(logicalName)));
         
         // ICN component ports shouldn't have default values
         newPort->setDefaultValue(QString());
@@ -653,6 +653,15 @@ std::string Generator::getLogicalPortName(
         }
     }
     return "";
+}
+
+//-----------------------------------------------------------------------------
+// Function: InterconnectGenerator::createIcnPortName()
+//-----------------------------------------------------------------------------
+std::string Generator::createIcnPortName(std::string const& logicalName) const
+{
+    QString baseName = QString::fromStdString(logicalName).toLower();
+    return prefix_ + baseName.remove('_').toStdString();
 }
 
 //-----------------------------------------------------------------------------
