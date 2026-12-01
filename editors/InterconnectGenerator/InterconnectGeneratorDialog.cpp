@@ -36,7 +36,7 @@ Dialog::Dialog(DesignWidget* designWidget, LibraryHandler* library,
     designWidget_(designWidget),
     library_(library),
     messager_(messager),
-    vlnvEditor_(new VLNVEditor(VLNV::BUSDEFINITION, library, this, this)),
+    vlnvEditor_(new VLNVEditor(VLNV::COMPONENT, library, this, this)),
     instancesLayout_(new QVBoxLayout())
 {
     setMinimumWidth(1200);
