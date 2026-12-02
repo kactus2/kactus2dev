@@ -908,6 +908,33 @@ void HWDesignDiagram::dropEvent(QGraphicsSceneDragDropEvent *event)
             return;
         }
 
+        // Display message when trying to drop normal component in bus component column or vice versa
+        auto dropColumn = getLayout()->findColumnAt(event->scenePos());
+        if (dropColumn == nullptr)
+        {
+            return;
+        }
+
+        auto columnContent = dropColumn->getContentType();
+        if (dragCompType_ & (ColumnTypes::ColumnItemType::BRIDGE | ColumnTypes::ColumnItemType::CHANNEL) &&
+            columnContent == ColumnTypes::ColumnContentType::COMPONENTS)
+        {
+            QMessageBox msgBox(QMessageBox::Warning, QCoreApplication::applicationName(),
+                tr("Cannot place bus components into column designated for regular components without transparent bridges or channels."),
+                QMessageBox::Ok, getParent());
+            msgBox.exec();
+            return;
+        }
+        else if (dragCompType_ == ColumnTypes::ColumnItemType::COMPONENT &&
+            columnContent == ColumnTypes::ColumnContentType::BUSES)
+        {
+            QMessageBox msgBox(QMessageBox::Warning, QCoreApplication::applicationName(),
+                tr("Cannot place regular components into column designated for bus components containing a transparent bridge or channel."),
+                QMessageBox::Ok, getParent());
+            msgBox.exec();
+            return;
+        }
+
         // Act based on the selected drop action.
         if (event->dropAction() == Qt::CopyAction)
         {
