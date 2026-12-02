@@ -59,6 +59,8 @@ class AdHocItem;
 class MultipleParameterFinder;
 class ListParameterFinder;
 class ComponentItemAutoConnector;
+class QGraphicsRectItem;
+class QGraphicsSimpleTextItem;
 
 //-----------------------------------------------------------------------------
 //! HWDesignDiagram is a graphical view to a design.
@@ -324,6 +326,28 @@ protected:
      *    @param [in] droppedVLNV     The selected VLNV.
      */
     void setInterfaceVLNVatEndpoint(VLNV const& droppedVLNV);
+
+    /*!
+     *  Create an outline previewing the component that is being dragged from the library into the design.
+     *
+     *    @param [in] component   The dragged component.
+     */
+    void createDragOutline(QSharedPointer<Component const> component);
+
+    /*!
+     *  Update the drag outline according to the drop action. The outline follows the cursor when adding a new
+     *  instance, covers the replaced instance when replacing one and uses the error color when the drop is
+     *  not allowed.
+     *
+     *    @param [in] cursorPosition  The current cursor position in scene coordinates.
+     *    @param [in] dropAction      The drop action at the cursor position.
+     *    @param [in] replacedItem    The instance under the cursor, replaced by a move action drop.
+     */
+    void updateDragOutline(QPointF const& cursorPosition, Qt::DropAction dropAction,
+        ComponentItem const* replacedItem);
+
+    //! Remove the drag outline from the design.
+    void removeDragOutline();
 
     /*!
      *  Replace the component item at the selected position.
@@ -928,6 +952,18 @@ private:
 
     //! The possible end point under cursor while performing drag.
     HWConnectionEndpoint* dragEndPoint_ = nullptr;
+
+    //! Outline previewing the component being dragged from the library.
+    QGraphicsRectItem* dragOutline_ = nullptr;
+
+    //! Label of the drag outline. Owned by the outline.
+    QGraphicsSimpleTextItem* dragOutlineLabel_ = nullptr;
+
+    //! Size of the drag outline when adding a new instance.
+    QRectF dragOutlineRect_;
+
+    //! Name of the dragged component shown in the drag outline.
+    QString dragOutlineName_;
 
     //! Handler for design diagram calculation.
     QSharedPointer<DesignDiagramResolver> diagramResolver_;

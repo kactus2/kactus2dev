@@ -38,6 +38,7 @@
 
 #include <KactusAPI/include/ComponentParameterFinder.h>
 #include <KactusAPI/include/MultipleParameterFinder.h>
+#include <KactusAPI/include/KactusColors.h>
 
 #include <editors/common/DiagramUtil.h>
 #include <editors/common/diagramgrid.h>
@@ -107,6 +108,9 @@
 #include <QApplication>
 #include <QMenu>
 #include <QClipboard>
+#include <QGraphicsRectItem>
+#include <QGraphicsSimpleTextItem>
+#include <QPen>
 
 Q_DECLARE_METATYPE(HWDesignDiagram::BusInterfaceCollectionCopyData)
 Q_DECLARE_METATYPE(HWDesignDiagram::ComponentCollectionCopyData)
@@ -835,6 +839,8 @@ void HWDesignDiagram::dragEnterEvent(QGraphicsSceneDragDropEvent * event)
         {
             dragCompType_ = ColumnTypes::COMPONENT;
         }
+
+        createDragOutline(component);
     }
 }
 
@@ -845,6 +851,8 @@ void HWDesignDiagram::dragLeaveEvent(QGraphicsSceneDragDropEvent*)
 {
     dragCompType_ = ColumnTypes::NONE;
     dragBus_ = false;
+
+    removeDragOutline();
     
     if (dragEndPoint_)
     {
@@ -858,6 +866,8 @@ void HWDesignDiagram::dragLeaveEvent(QGraphicsSceneDragDropEvent*)
 //-----------------------------------------------------------------------------
 void HWDesignDiagram::dropEvent(QGraphicsSceneDragDropEvent *event)
 {
+    removeDragOutline();
+
     // Retrieve the vlnv.
     QVariant data = event->mimeData()->imageData();
     if (!data.canConvert<VLNV>())
@@ -957,6 +967,115 @@ void HWDesignDiagram::dropEvent(QGraphicsSceneDragDropEvent *event)
     else if (dragBus_ && dragEndPoint_ != nullptr)
     {
         setInterfaceVLNVatEndpoint(droppedVLNV);
+    }
+}
+
+//-----------------------------------------------------------------------------
+// Function: HWDesignDiagram::createDragOutline()
+//-----------------------------------------------------------------------------
+void HWDesignDiagram::createDragOutline(QSharedPointer<Component const> component)
+{
+    removeDragOutline();
+
+    // Estimate the size of the component item the same way HWComponentItem does initially.
+    constexpr int portSpacing = 3 * GridSize;
+    int const portCountOnLeft = component->getBusInterfaces()->size() / 2.0 + .5;
+    qreal const height = 6 * GridSize + portSpacing * qMax(portCountOnLeft - 1, 0);
+    qreal const width = ComponentItem::COMPONENTWIDTH;
+
+    dragOutlineRect_ = QRectF(-width / 2, 0, width, height);
+    dragOutlineName_ = component->getVlnv().getName();
+
+    dragOutline_ = new QGraphicsRectItem(dragOutlineRect_);
+
+    dragOutlineLabel_ = new QGraphicsSimpleTextItem(dragOutlineName_, dragOutline_);
+    dragOutlineLabel_->setBrush(KactusColors::REGULAR_TEXT);
+
+    // The outline is only a visual aid and must not take part in any interaction.
+    dragOutline_->setAcceptedMouseButtons(Qt::NoButton);
+    dragOutline_->setAcceptDrops(false);
+    dragOutline_->setAcceptHoverEvents(false);
+    dragOutline_->setZValue(1000);
+    dragOutline_->setVisible(false);
+
+    addItem(dragOutline_);
+}
+
+//-----------------------------------------------------------------------------
+// Function: HWDesignDiagram::updateDragOutline()
+//-----------------------------------------------------------------------------
+void HWDesignDiagram::updateDragOutline(QPointF const& cursorPosition, Qt::DropAction dropAction,
+    ComponentItem const* replacedItem)
+{
+    if (dragOutline_ == nullptr)
+    {
+        return;
+    }
+
+    QColor outlineColor = KactusColors::DIAGRAM_SELECTION;
+    QColor fillColor = dragCompType_ == ColumnTypes::COMPONENT ?
+        KactusColors::HW_COMPONENT : KactusColors::HW_BUS_COMPONENT;
+
+    bool const replacing = dropAction == Qt::MoveAction && replacedItem != nullptr;
+    if (replacing)
+    {
+        // Cover the instance that the drop would replace.
+        dragOutline_->setRect(replacedItem->rect());
+        dragOutline_->setPos(replacedItem->scenePos());
+        dragOutlineLabel_->setText(tr("Replace %1").arg(replacedItem->name()));
+
+        // Tone down the opaque fill by mixing the warning color with the background color of the theme.
+        constexpr qreal warningShare = 0.4;
+        QColor const warning = KactusColors::WARNING;
+        QColor const background = KactusColors::DEFAULT_WINDOW_BG;
+
+        outlineColor = warning;
+        fillColor = QColor::fromRgbF(
+            warning.redF() * warningShare + background.redF() * (1 - warningShare),
+            warning.greenF() * warningShare + background.greenF() * (1 - warningShare),
+            warning.blueF() * warningShare + background.blueF() * (1 - warningShare));
+    }
+    else
+    {
+        dragOutline_->setRect(dragOutlineRect_);
+        dragOutline_->setPos(snapPointToGrid(cursorPosition));
+        dragOutlineLabel_->setText(dragOutlineName_);
+
+        // Use the error color when the component cannot be dropped at the cursor, e.g. on an incompatible column.
+        if (dropAction != Qt::CopyAction)
+        {
+            outlineColor = KactusColors::ERROR_COLOR;
+            fillColor = KactusColors::ERROR_COLOR;
+        }
+    }
+
+    QRectF const outlineRect = dragOutline_->rect();
+    dragOutlineLabel_->setPos(outlineRect.center().x() - dragOutlineLabel_->boundingRect().width() / 2,
+        outlineRect.top() + GridSize);
+
+    // The replace overlay is opaque so that the label does not overlap with the texts of the replaced instance.
+    fillColor.setAlpha(replacing ? 255 : 100);
+    dragOutline_->setBrush(fillColor);
+
+    QPen outlinePen(outlineColor);
+    outlinePen.setStyle(Qt::DashLine);
+    outlinePen.setWidth(2);
+    dragOutline_->setPen(outlinePen);
+
+    dragOutline_->setVisible(true);
+}
+
+//-----------------------------------------------------------------------------
+// Function: HWDesignDiagram::removeDragOutline()
+//-----------------------------------------------------------------------------
+void HWDesignDiagram::removeDragOutline()
+{
+    if (dragOutline_ != nullptr)
+    {
+        removeItem(dragOutline_);
+        delete dragOutline_;
+        dragOutline_ = nullptr;
+        dragOutlineLabel_ = nullptr;
     }
 }
 
@@ -1095,6 +1214,8 @@ void HWDesignDiagram::updateDropAction(QGraphicsSceneDragDropEvent* event)
                 event->setDropAction(Qt::IgnoreAction);
             }
         }
+
+        updateDragOutline(event->scenePos(), event->dropAction(), item);
 
         event->accept();
     }
