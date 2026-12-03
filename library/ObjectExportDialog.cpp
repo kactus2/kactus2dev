@@ -11,6 +11,8 @@
 
 #include "ObjectExportDialog.h"
 
+#include <common/KactusUtils.h>
+
 #include <QLabel>
 #include <QFileDialog>
 
@@ -21,7 +23,7 @@ ObjectExportDialog::ObjectExportDialog(QWidget* parent, Qt::WindowFlags f):
 ObjectSelectionDialog(tr("Export"), QStringLiteral(":icons/common/graphics/export.png"),
     QStringLiteral(":icons/common/graphics/arrowRight.png"), tr("Select items to be exported"), parent, f),
 folderPathEditor_(QString(), this),
-folderBrowseButton_(QIcon(":icons/common/graphics/opened-folder.png"), QString(), this),
+folderBrowseButton_(KactusUtils::getIconStyledToTheme(":icons/common/graphics/opened-folder.png"), QString(), this),
 currentPath_(QString())
 {
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);

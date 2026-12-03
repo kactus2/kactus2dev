@@ -11,6 +11,8 @@
 
 #include "DirectoryListSelector.h"
 
+#include <common/KactusUtils.h>
+
 #include <IPXACTmodels/generaldeclarations.h>
 
 #include <QModelIndex>
@@ -21,7 +23,7 @@
 DirectoryListSelector::DirectoryListSelector(QString const& basePath,
     QStringList const& initialDirs, QWidget* parent) : 
 QWidget(parent),
-    buttonAdd_(new QPushButton(QIcon(":/icons/common/graphics/opened-folder.png"), QString(), this)),
+    buttonAdd_(new QPushButton(KactusUtils::getIconStyledToTheme(":/icons/common/graphics/opened-folder.png"), QString(), this)),
     buttonRemove_(new QPushButton(QIcon(":/icons/common/graphics/remove.png"), QString(), this)),    
     directoryListView_(new QListView(this)),
     directoryListModel_(new QStringListModel(initialDirs)),

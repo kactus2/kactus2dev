@@ -14,6 +14,7 @@
 #include <KactusAPI/include/LibraryItem.h>
 #include <KactusAPI/include/LibraryInterface.h>
 
+#include <common/KactusUtils.h>
 #include <common/widgets/vlnvEditor/vlnveditor.h>
 
 #include <IPXACTmodels/Component/Component.h>
@@ -238,7 +239,7 @@ QTreeWidgetItem* NewSystemPage::createChildRecursively(LibraryItem const* librar
                 leafItem->setText(0, libraryItem->name());
 
                 leafItem->setData(0, Qt::UserRole, QVariant::fromValue(vlnv));
-                leafItem->setIcon(0, QIcon(":icons/common/graphics/hier-hw-component.png"));
+                leafItem->setIcon(0, KactusUtils::getIconStyledToTheme(":icons/common/graphics/hier-hw-component.png"));
 
                 return leafItem;
             }

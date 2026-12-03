@@ -11,6 +11,7 @@
 
 #include "BusInterfacePortMapTab.h"
 
+#include <common/KactusUtils.h>
 #include <editors/ComponentEditor/parameters/ComponentParameterModel.h>
 #include <KactusAPI/include/BusInterfaceInterface.h>
 #include <KactusAPI/include/AbstractionTypeInterface.h>
@@ -61,7 +62,7 @@ portMapModel_(finder, portMapInterface, this),
 portMapSorter_(portMapInterface, this),
 portMapView_(portMapInterface, this),
 portMapDelegate_(0),
-autoConnectButton_(QIcon(":/icons/common/graphics/connect.png"), "Auto connect all", this),
+autoConnectButton_(KactusUtils::getIconStyledToTheme(":/icons/common/graphics/connect.png"), "Auto connect all", this),
 removeAllMappingsButton_(QIcon(":/icons/common/graphics/delete.png"), "Remove all", this),
 autoConnector_(portMapInterface, this),
 abstractionSelector_(new QComboBox(this))

@@ -13,6 +13,8 @@
 
 #include "TreeItem.h"
 
+#include <common/KactusUtils.h>
+
 #include <QVBoxLayout>
 #include <QHeaderView>
 
@@ -23,7 +25,7 @@ TreeItemEditor::TreeItemEditor(MemoryTreeFactory const* factory, QWidget* parent
 {
     setAutoFillBackground(true);
 
-    searchEditor_->addAction(QIcon(":/icons/common/graphics/search.png"), QLineEdit::LeadingPosition);
+    searchEditor_->addAction(KactusUtils::getIconStyledToTheme(":/icons/common/graphics/search.png"), QLineEdit::LeadingPosition);
     searchEditor_->setPlaceholderText(tr("Search"));
     searchEditor_->setClearButtonEnabled(true);
 

@@ -14,6 +14,7 @@
 
 #include <KactusAPI/include/LibraryInterface.h>
 
+#include <common/KactusUtils.h>
 #include <common/widgets/vlnvEditor/vlnveditor.h>
 #include <KactusAPI/include/KactusColors.h>
 
@@ -56,9 +57,17 @@ QWidget* SaveHierarchyDelegate::createEditor(QWidget* parent, QStyleOptionViewIt
         editor->setAutoFillBackground(true);
 
         QPalette palette = editor->palette();
-        palette.setColor(editor->backgroundRole(), QColor("whiteSmoke"));
+        auto currentColor = palette.color(editor->backgroundRole());
+        if (KactusUtils::darkThemeEnabled() == false)
+        {   
+            palette.setColor(editor->backgroundRole(), currentColor.darker(103));
+        }
+        else
+        {
+            palette.setColor(editor->backgroundRole(), currentColor.lighter(110));
+        }
+        
         editor->setPalette(palette);
-
         return editor;
     }
     else

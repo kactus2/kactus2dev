@@ -15,6 +15,8 @@
 
 #include "SaveAsItem.h"
 
+#include <common/KactusUtils.h>
+
 #include <KactusAPI/include/LibraryInterface.h>
 
 #include <IPXACTmodels/Design/Design.h>
@@ -171,22 +173,22 @@ void HierarchicalSaveBuildStrategy::setIcon(QObject* object, QTreeWidgetItem* it
     {
         if (object->property("implementation") == "HW")
         {
-            item->setIcon(HierarchicalSaveColumns::VLNV, QIcon(":/icons/common/graphics/hw-component.png"));
+            item->setIcon(HierarchicalSaveColumns::VLNV, KactusUtils::getIconStyledToTheme(":/icons/common/graphics/hw-component.png"));
         }
         else
         {
-            item->setIcon(HierarchicalSaveColumns::VLNV, QIcon(":/icons/common/graphics/sw-component48x48.png"));
+            item->setIcon(HierarchicalSaveColumns::VLNV, KactusUtils::getIconStyledToTheme(":/icons/common/graphics/sw-component48x48.png"));
         }
     }
     else
     {
         if (object->property("implementation") == "HW" || object->property("implementation") == "System")
         {
-            item->setIcon(HierarchicalSaveColumns::VLNV, QIcon(":/icons/common/graphics/hw-design.png"));
+            item->setIcon(HierarchicalSaveColumns::VLNV, KactusUtils::getIconStyledToTheme(":/icons/common/graphics/hw-design.png"));
         }
         else
         {
-            item->setIcon(HierarchicalSaveColumns::VLNV, QIcon(":/icons/common/graphics/sw-design48x48.png"));
+            item->setIcon(HierarchicalSaveColumns::VLNV, KactusUtils::getIconStyledToTheme(":/icons/common/graphics/sw-design48x48.png"));
         }
     }
 }

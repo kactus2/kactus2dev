@@ -11,6 +11,8 @@
 
 #include "PluginSettingsPage.h"
 
+#include <common/KactusUtils.h>
+
 #include <KactusAPI/include/IPlugin.h>
 #include <KactusAPI/include/IGeneratorPlugin.h>
 #include <KactusAPI/include/ISourceAnalyzerPlugin.h>
@@ -225,7 +227,7 @@ void PluginSettingsPage::refreshPluginsTree(bool displayChanges)
 
     // Create the category items.
     QTreeWidgetItem* generatorsItem = createCategoryItem(tr("Generators"),
-        QIcon(":icons/common/graphics/configuration.png"));
+        KactusUtils::getIconStyledToTheme(":icons/common/graphics/configuration.png"));
     QTreeWidgetItem* analyzersItem = createCategoryItem(tr("Source Analyzers"),
         QIcon(":icons/common/graphics/plugin-source_analyzer.png"));
     QTreeWidgetItem* importItems = createCategoryItem(tr("Import Plugins"),

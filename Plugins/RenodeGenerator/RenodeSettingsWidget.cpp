@@ -11,6 +11,8 @@
 
 #include "RenodeSettingsWidget.h"
 
+#include <common/KactusUtils.h>
+
 #include <Plugins/RenodeGenerator/RenodeSettingsModel.h>
 
 #include <QHBoxLayout>
@@ -45,7 +47,7 @@ void RenodeSettingsWidget::setupLayout()
     mainLayout->addWidget(templatePathEditor_, 1);
 
     auto fileBrowserButton(new QPushButton(this));
-    fileBrowserButton->setIcon(QIcon(QString(":/icons/common/graphics/opened-folder.png")));
+    fileBrowserButton->setIcon(KactusUtils::getIconStyledToTheme(QString(":/icons/common/graphics/opened-folder.png")));
 
     connect(fileBrowserButton, SIGNAL(clicked()), this, SLOT(onBrowseTemplatePath()), Qt::UniqueConnection);
 
