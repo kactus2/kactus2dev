@@ -12,7 +12,7 @@
 #ifndef BUSREFERENCECOMBOBOX_H
 #define BUSREFERENCECOMBOBOX_H
 
-#include <QComboBox>
+#include <common/widgets/ThemedComboBox/ThemedComboBox.h>
 
 #include <IPXACTmodels/generaldeclarations.h>
 
@@ -21,7 +21,7 @@ class BusInterfaceInterface;
 //-----------------------------------------------------------------------------
 //! The combo box to select one of the defined access types.
 //-----------------------------------------------------------------------------
-class BusReferenceComboBox: public QComboBox
+class BusReferenceComboBox: public ThemedComboBox
 {
 	Q_OBJECT
 
@@ -32,8 +32,9 @@ public:
 	 *
      *    @param [in] busInterface    Interface for accessing bus interfaces.
      *    @param [in] parent          Pointer to the owner of the combo box.
+     *    @param [in] isMandatory     Whether the combo box is a mandatory field.
 	 */
-	BusReferenceComboBox(BusInterfaceInterface* busInterface, QWidget *parent);
+	BusReferenceComboBox(BusInterfaceInterface* busInterface, QWidget *parent, bool isMandatory = false);
 	
 	/*!
      *  The destructor.

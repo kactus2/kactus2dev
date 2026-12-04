@@ -16,6 +16,8 @@
 #include <common/widgets/assistedLineEdit/AssistedLineEdit.h>
 #include <common/widgets/vlnvEditor/VLNVContentMatcher.h>
 
+#include <KactusAPI/include/KactusColors.h>
+
 #include <QPen>
 
 //-----------------------------------------------------------------------------
@@ -58,7 +60,7 @@ void CatalogFileDelegate::paint(QPainter* painter, QStyleOptionViewItem const& o
 
     painter->save();
 
-    QPen newPen(Qt::lightGray);
+    QPen newPen(KactusColors::TABLE_GRIDLINE);
     newPen.setWidth(1);
     painter->setPen(newPen);
 

@@ -318,7 +318,7 @@ void ParameterDelegate::paint(QPainter *painter, QStyleOptionViewItem const& opt
         index.column() == arrayRightColumn())
     {
         QPen oldPen = painter->pen();
-        QPen newPen(Qt::lightGray);
+        QPen newPen(KactusColors::TABLE_GRIDLINE);
         newPen.setWidth(2);
         painter->setPen(newPen);
         painter->drawLine(option.rect.topRight() + QPoint(1,1), option.rect.bottomRight() + QPoint(1,1));

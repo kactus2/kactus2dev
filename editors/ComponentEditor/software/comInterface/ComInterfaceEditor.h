@@ -16,6 +16,7 @@
 
 #include <common/widgets/vlnvEditor/vlnveditor.h>
 #include <common/widgets/nameGroupEditor/namegroupeditor.h>
+#include <common/widgets/ThemedComboBox/ThemedComboBox.h>
 
 #include <editors/ComponentEditor/software/PropertyValueEditor.h>
 
@@ -129,7 +130,7 @@ private:
     QComboBox transferTypeCombo_;
 
     //! Direction combo box.
-    QComboBox directionCombo_;
+    ThemedComboBox directionCombo_;
 
     //! The property value editor.
     PropertyValueEditor propertyValueEditor_;

@@ -286,7 +286,7 @@ void VHDLimport::highlightConfiguration(QRegularExpressionMatch const& configura
 {
     if (highlighter_)
     {
-        highlighter_->applyFontColor(configurationExp.captured(0), Qt::black);
+        highlighter_->applyFontColor(configurationExp.captured(0), KactusColors::REGULAR_TEXT);
         highlighter_->applyHighlight(configurationExp.captured(2), KactusColors::Importer::VIEWNAME);
     }
 }

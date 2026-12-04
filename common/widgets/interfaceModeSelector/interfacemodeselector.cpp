@@ -18,7 +18,7 @@
 //-----------------------------------------------------------------------------
 InterfaceModeSelector::InterfaceModeSelector(Document::Revision docRevision, General::InterfaceMode mode, 
 	bool showMonitor, QWidget* parent):
-MandatoryComboBox(parent),
+ThemedComboBox(parent, true),
 showMonitor_(showMonitor)
 {
 	initialize(docRevision);

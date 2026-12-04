@@ -215,8 +215,7 @@ void CpuDetailsEditor::createEditors(QSharedPointer<ParameterFinder> finder)
     }
     else if (component_->getRevision() == Document::Revision::Std22)
     {
-        memoryMapRefSelector_ = new ReferenceSelector(this);
-        memoryMapRefSelector_->setProperty("mandatoryField", true);
+        memoryMapRefSelector_ = new ReferenceSelector(this, true);
 
         connect(memoryMapRefSelector_, SIGNAL(itemSelected(QString const&)),
             this, SLOT(onMemoryMapRefChanged(QString const&)), Qt::UniqueConnection);

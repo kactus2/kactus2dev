@@ -13,6 +13,8 @@
 
 #include <common/KactusUtils.h>
 
+#include <KactusAPI/include/KactusColors.h>
+
 #include <QLabel>
 #include <QFileDialog>
 
@@ -80,20 +82,19 @@ void ObjectExportDialog::onDestinationFolderChanged(const QString& newDestinatio
     folderPathEditor_.setText(newDestination);
     currentPath_ = newDestination;
 
-    QPalette pathPalette = folderPathEditor_.palette();
-    
+    // The editor is a mandatory field, whose text color is set by the application style sheet.
+    // Palette colors are overridden by it, so the error color is set with the editor's own style sheet.
     if (QFileInfo(newDestination).isDir())
     {
-        pathPalette.setColor(QPalette::Text, Qt::black);
+        folderPathEditor_.setStyleSheet(QString());
         enableOkButton();
     }
     else
     {
-        pathPalette.setColor(QPalette::Text, Qt::red);
+        folderPathEditor_.setStyleSheet(
+            QStringLiteral("QLineEdit { color: ") + KactusUtils::colorToRgbString(KactusColors::ERROR_COLOR) + QStringLiteral("; }"));
         disableOkButton();
     }
-
-    folderPathEditor_.setPalette(pathPalette);
 }
 
 //-----------------------------------------------------------------------------

@@ -171,7 +171,7 @@ void QuartusPinImportPlugin::createPort(QString const& line, QSharedPointer<Comp
 {
     if (highlighter_)
     {
-        highlighter_->applyFontColor(line, Qt::black);
+        highlighter_->applyFontColor(line, KactusColors::REGULAR_TEXT);
         highlighter_->applyHighlight(line, KactusColors::Importer::PORT);
     }
 

@@ -139,7 +139,7 @@ void SaveHierarchyDelegate::paint(QPainter* painter, QStyleOptionViewItem const&
 
     painter->save();
 
-    QPen newPen(Qt::lightGray);
+    QPen newPen(KactusColors::TABLE_GRIDLINE);
     newPen.setWidth(1);
 
     painter->setPen(newPen);

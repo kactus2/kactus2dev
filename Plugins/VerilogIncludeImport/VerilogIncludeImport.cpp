@@ -198,7 +198,7 @@ void VerilogIncludeImport::highlightDefinition(QString const& definition)
 {
     if (highlighter_)
     {     
-        highlighter_->applyFontColor(definition, Qt::black);
+        highlighter_->applyFontColor(definition, KactusColors::REGULAR_TEXT);
         highlighter_->applyHighlight(definition, KactusColors::Importer::MODELPARAMETER);
     }
 }

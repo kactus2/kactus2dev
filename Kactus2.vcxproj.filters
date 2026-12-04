@@ -1019,10 +1019,10 @@
     <Filter Include="Source Files\common\models">
       <UniqueIdentifier>{967b596d-95ce-4a8c-a1d2-029b9792fffd}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\common\widgets\MandatoryComboBox">
+    <Filter Include="Header Files\common\widgets\ThemedComboBox">
       <UniqueIdentifier>{0ad2fc3a-f385-41b2-8931-90a8f2c7cf80}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\common\widgets\MandatoryComboBox">
+    <Filter Include="Source Files\common\widgets\ThemedComboBox">
       <UniqueIdentifier>{c80b2f13-600b-4d31-8867-c3dfe9008c98}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -3457,8 +3457,8 @@
     <ClCompile Include="common\KactusProxyStyle.cpp">
       <Filter>Source Files\common</Filter>
     </ClCompile>
-    <ClCompile Include="common\widgets\MandatoryComboBox\MandatoryComboBox.cpp">
-      <Filter>Source Files\common\widgets\MandatoryComboBox</Filter>
+    <ClCompile Include="common\widgets\ThemedComboBox\ThemedComboBox.cpp">
+      <Filter>Source Files\common\widgets\ThemedComboBox</Filter>
     </ClCompile>
     <ClCompile Include="mainwindow\DrawingBoard\KactusTabBarStyle.cpp">
       <Filter>Source Files\mainwindow\DrawingBoard</Filter>
@@ -6242,8 +6242,8 @@
     <QtMoc Include="library\HierarchyModel.h">
       <Filter>Header Files\library</Filter>
     </QtMoc>
-    <QtMoc Include="common\widgets\MandatoryComboBox\MandatoryComboBox.h">
-      <Filter>Header Files\common\widgets\MandatoryComboBox</Filter>
+    <QtMoc Include="common\widgets\ThemedComboBox\ThemedComboBox.h">
+      <Filter>Header Files\common\widgets\ThemedComboBox</Filter>
     </QtMoc>
   </ItemGroup>
 </Project>

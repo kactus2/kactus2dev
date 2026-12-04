@@ -20,6 +20,8 @@
 #include <KactusAPI/include/ParameterFinder.h>
 #include <KactusAPI/include/SystemVerilogSyntax.h>
 
+#include <common/KactusUtils.h>
+
 #include <editors/ComponentEditor/parameters/ComponentParameterColumns.h>
 
 
@@ -169,7 +171,14 @@ void ExpressionEditor::insertWord(QString const& word, QTextCursor& cursor)
 {
     if (isReference(word))
     {
-        cursor.insertText(getNameForParameterID(word), colorFormat(Qt::darkGreen));
+        // Dark green is unreadable on dark regular fields, mandatory fields are always light.
+        QColor referenceColor = Qt::darkGreen;
+        if (KactusUtils::darkThemeEnabled() && property("mandatoryField") != true)
+        {
+            referenceColor = KactusColors::KACTUS_GREEN;
+        }
+
+        cursor.insertText(getNameForParameterID(word), colorFormat(referenceColor));
     }
     else if (wordIsConstant(word) || getReservedWords().contains(word, Qt::CaseInsensitive) || wordIsMathFunction(word))
     {
@@ -301,7 +310,13 @@ void ExpressionEditor::setCompletedParameterName(QString const& parameterName)
     QTextCursor cursor = textCursor();
     cursor.setPosition(startOfCurrentWord());
     cursor.movePosition(QTextCursor::EndOfWord, QTextCursor::KeepAnchor);
-    cursor.insertText(parameterName, colorFormat(Qt::darkGreen));
+    QColor referenceColor = Qt::darkGreen;
+    if (KactusUtils::darkThemeEnabled() && property("mandatoryField") != true)
+    {
+        referenceColor = KactusColors::KACTUS_GREEN;
+    }
+
+    cursor.insertText(parameterName, colorFormat(referenceColor));
 }
 
 //-----------------------------------------------------------------------------

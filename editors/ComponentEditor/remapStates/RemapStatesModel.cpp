@@ -149,6 +149,12 @@ QVariant RemapStatesModel::data(const QModelIndex& index, int role /* = Qt::Disp
         }
     }
 
+    else if (role == Qt::ForegroundRole && index.column() == RemapStatesModel::NAME_COLUMN)
+    {
+        // Mandatory field background is light also in dark mode.
+        return QColor(Qt::black);
+    }
+
     return QVariant();
 }
 

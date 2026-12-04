@@ -20,6 +20,8 @@
 #include <IPXACTmodels/common/VendorExtension.h>
 #include <IPXACTmodels/common/GenericVendorExtension.h>
 
+#include <KactusAPI/include/KactusColors.h>
+
 #include <QScrollArea>
 #include <QLineEdit>
 #include <QPainter>
@@ -159,7 +161,7 @@ void VendorExtensionsDelegate::paint(QPainter *painter, const QStyleOptionViewIt
     QStyledItemDelegate::paint(painter, option, index);
 
     QPen oldPen = painter->pen();
-    QPen newPen(Qt::lightGray);
+    QPen newPen(KactusColors::TABLE_GRIDLINE);
     newPen.setWidth(1);
     painter->setPen(newPen);
 

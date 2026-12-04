@@ -41,7 +41,7 @@ nameEditor_(comInterface, component->getRevision(), this, tr("Name and descripti
 comTypeEditor_(0),
 detailsGroup_(tr("Details"), this),
 transferTypeCombo_(this),
-directionCombo_(this),
+directionCombo_(this, true),
 propertyValueEditor_(this),
 comImplementation_(0)
 {
@@ -77,7 +77,6 @@ comImplementation_(0)
     directionCombo_.addItem(tr("out"));
     directionCombo_.addItem(tr("inout"));
     directionCombo_.setCurrentIndex(0);
-    directionCombo_.setProperty("mandatoryField", true);
 
     setupLayout();
 

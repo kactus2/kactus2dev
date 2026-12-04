@@ -31,7 +31,7 @@ SystemModeEditor::SystemModeEditor(BusInterfaceInterface* busInterface, std::str
     LibraryInterface* libHandler, QWidget *parent):
 ModeEditorBase(busInterface, busName, tr("System"), parent),
 libHandler_(libHandler),
-groupEditor_(this)
+groupEditor_(this, true)
 {
     if(busInterface->getMode(busName) == General::MIRRORED_SYSTEM) 
     {

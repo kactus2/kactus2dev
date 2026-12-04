@@ -651,11 +651,11 @@ QTableWidgetItem* ConnectionEditor::createPortItem(QString const& portName, int 
 
     if (isValid)
     {
-        portItem->setForeground(QBrush(Qt::black));
+        portItem->setForeground(QBrush(KactusColors::REGULAR_TEXT));
     }
     else 
     {
-        portItem->setForeground(QBrush(Qt::red));
+        portItem->setForeground(QBrush(KactusColors::ERROR_COLOR));
     }
 
     return portItem;

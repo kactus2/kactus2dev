@@ -12,6 +12,8 @@
 #include "ParameterEditorHeaderView.h"
 #include "ParameterColumns.h"
 
+#include <KactusAPI/include/KactusColors.h>
+
 #include <QPainter>
 
 //-----------------------------------------------------------------------------
@@ -44,7 +46,7 @@ void ParameterEditorHeaderView::paintSection(QPainter *painter, const QRect &rec
     if ( logicalIndex == maximumColumn() || logicalIndex == valueColumn() || logicalIndex == arrayRightColumn() )
     {
         QPen oldPen = painter->pen();
-        QPen newPen(Qt::lightGray);
+        QPen newPen(KactusColors::TABLE_GRIDLINE);
         newPen.setWidth(2);
 
         painter->setPen(newPen);

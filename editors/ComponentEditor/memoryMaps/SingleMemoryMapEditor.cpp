@@ -47,7 +47,7 @@ subspaceMapEditor_(new SubspaceMapsEditor(component, parameterFinder, expression
 addressUnitBitsEditor_(new ExpressionEditor(parameterFinder, this)),
 isPresentEditor_(new ExpressionEditor(parameterFinder, this)),
 targetInterfaceLabel_(new QLabel(this)),
-remapStateSelector_(new ReferenceSelector(this)),
+remapStateSelector_(new ReferenceSelector(this, true)),
 remapName_(memoryRemap->name().toStdString()),
 parentMapName_(parentMapName.toStdString()),
 mapInterface_(mapInterface),
@@ -83,7 +83,6 @@ isMemoryRemap_(isMemoryRemap)
     addressUnitBitsEditor_->setFixedHeight(ExpressionEditor::DEFAULT_HEIGHT);
     addressUnitBitsEditor_->setAppendingCompleter(aubParameterCompleter);
 
-    remapStateSelector_->setProperty("mandatoryField", true);
 
     modeRefInterface_ = mapInterface_->getModeReferenceInterface();
     modeRefInterface_->setContainingElementIsRemap(isMemoryRemap);

@@ -147,7 +147,7 @@ void ViewSelectionWidget::setLanguage(QString selectedLanguage)
 	}
 	else
 	{
-		instantiationLanguage_->setStyleSheet("QLabel { color : rgb(255, 102, 45); }");
+		instantiationLanguage_->setStyleSheet("QLabel { color : " + KactusColors::WARNING.name() + "; }");
 	}
 }
 

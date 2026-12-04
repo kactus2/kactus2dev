@@ -13,6 +13,8 @@
 
 #include <editors/ComponentEditor/busInterfaces/portmaps/PortMapsColumns.h>
 
+#include <KactusAPI/include/KactusColors.h>
+
 #include <QPainter>
 
 //-----------------------------------------------------------------------------
@@ -44,7 +46,7 @@ void PortMapHeaderView::paintSection(QPainter *painter, const QRect &rect, int l
     if (logicalIndex == PortMapsColumns::LOGICAL_PRESENCE || logicalIndex == PortMapsColumns::ISINFORMATIVE)
     {
         QPen oldPen = painter->pen();
-        QPen newPen(Qt::lightGray);
+        QPen newPen(KactusColors::TABLE_GRIDLINE);
         newPen.setWidth(2);
 
         painter->setPen(newPen);

@@ -16,6 +16,7 @@
 #include <KactusAPI/include/LibraryInterface.h>
 
 #include <KactusAPI/include/ExpressionParser.h>
+#include <KactusAPI/include/KactusColors.h>
 
 #include <IPXACTmodels/AbstractionDefinition/AbstractionDefinition.h>
 #include <IPXACTmodels/AbstractionDefinition/PortAbstraction.h>
@@ -174,8 +175,8 @@ errorFormat_()
     setupLayout();
 
     // Formatting options.
-    okFormat_.setForeground(QBrush("black"));
-    errorFormat_.setForeground(QBrush("red"));
+    okFormat_.setForeground(QBrush(KactusColors::REGULAR_TEXT));
+    errorFormat_.setForeground(QBrush(KactusColors::ERROR_COLOR));
     
     refreshPreview();      
 }

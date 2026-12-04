@@ -14,6 +14,7 @@
 
 #include <editors/ComponentEditor/common/ReferenceSelector/ReferenceSelector.h>
 
+#include <KactusAPI/include/KactusColors.h>
 #include <KactusAPI/include/LibraryHandler.h>
 
 #include <IPXACTmodels/Component/Component.h>
@@ -135,7 +136,7 @@ void ViewConfigurerDelegate::paint(QPainter *painter, const QStyleOptionViewItem
     QStyledItemDelegate::paint(painter, option, index);
 
     QPen oldPen = painter->pen();
-    QPen newPen(Qt::lightGray);
+    QPen newPen(KactusColors::TABLE_GRIDLINE);
     newPen.setWidth(1);
     painter->setPen(newPen);
 

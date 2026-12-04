@@ -74,7 +74,6 @@ expressionParser_(expressionParser)
     connectSignals();
 
     baseAddressEditor_->setProperty("mandatoryField", true);
-    initiatorSelector_->setProperty("mandatoryField", true);
 }
 
 //-----------------------------------------------------------------------------
@@ -84,7 +83,7 @@ void SingleSubspaceMapEditor::constructComboBoxes()
 {
     QString initiatorReference = QString::fromStdString(subspaceInterface_->getInitiatorReference(subspaceName_));
 
-    initiatorSelector_ = new BusReferenceComboBox(subspaceInterface_->getBusInterface(), this);
+    initiatorSelector_ = new BusReferenceComboBox(subspaceInterface_->getBusInterface(), this, true);
 
     General::InterfaceMode initiatorMode = component()->getRevision() == Document::Revision::Std22
         ? General::INITIATOR

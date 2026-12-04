@@ -16,8 +16,9 @@
 //-----------------------------------------------------------------------------
 // Function: BusReferenceComboBox::BusReferenceComboBox()
 //-----------------------------------------------------------------------------
-BusReferenceComboBox::BusReferenceComboBox(BusInterfaceInterface* busInterface, QWidget *parent):
-QComboBox(parent),
+BusReferenceComboBox::BusReferenceComboBox(BusInterfaceInterface* busInterface, QWidget *parent,
+    bool isMandatory):
+ThemedComboBox(parent, isMandatory),
 busInterface_(busInterface)
 {
     setEditable(false);

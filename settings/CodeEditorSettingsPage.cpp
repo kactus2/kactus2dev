@@ -75,7 +75,7 @@ SettingsPage(settings),
     }
 
     previewBox_->setFixedSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));    
-    previewBox_->setColor(Qt::white);
+    previewBox_->setColor(palette().color(QPalette::Base));
     previewBox_->setText("AaBbCcXxYyZz");
 
     setupLayout();

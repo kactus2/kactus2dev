@@ -48,8 +48,8 @@ indirectInterface_(indirectInterface),
 validator_(validator),
 component_(component),
 nameEditor_(new NameGroupEditor(indirectInterface, component->getRevision(), this, tr("Indirect interface name and description"))),
-addressSelector_(new ReferenceSelector(this)),
-dataSelector_(new ReferenceSelector(this)),
+addressSelector_(new ReferenceSelector(this, true)),
+dataSelector_(new ReferenceSelector(this, true)),
 bitsInLauEditor_(new QLineEdit(this)),
 endiannessSelector_(new QComboBox(this)),
 memoryMapSelection_(new QCheckBox(tr("Memory map"), this)),
@@ -59,8 +59,6 @@ transparentBridgesEditor_(new BridgesEditor(busInterface, indirectInterface->get
 parametersEditor_(new ParameterGroupBox(indirectInterface_->getParameters(), component->getChoices(), finder,
     formatter, component->getRevision(), this))
 {
-    addressSelector_->setProperty("mandatoryField", true);
-    dataSelector_->setProperty("mandatoryField", true);
 
     endiannessSelector_->addItem(QString("little"));
     endiannessSelector_->addItem(QString("big"));

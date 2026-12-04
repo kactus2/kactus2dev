@@ -12,7 +12,7 @@
 #ifndef INTERFACEMODESELECTOR_H
 #define INTERFACEMODESELECTOR_H
 
-#include <common/widgets/MandatoryComboBox/MandatoryComboBox.h>
+#include <common/widgets/ThemedComboBox/ThemedComboBox.h>
 
 #include <IPXACTmodels/generaldeclarations.h>
 
@@ -23,7 +23,7 @@
 //-----------------------------------------------------------------------------
 //! The editor to select an interface mode for bus interface within a component.
 //-----------------------------------------------------------------------------
-class InterfaceModeSelector : public MandatoryComboBox
+class InterfaceModeSelector : public ThemedComboBox
 {
 	Q_OBJECT
 

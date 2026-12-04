@@ -15,8 +15,8 @@
 //-----------------------------------------------------------------------------
 // Function: ReferenceSelector::ReferenceSelector()
 //-----------------------------------------------------------------------------
-ReferenceSelector::ReferenceSelector(QWidget *parent):
-QComboBox(parent)
+ReferenceSelector::ReferenceSelector(QWidget *parent, bool isMandatory):
+ThemedComboBox(parent, isMandatory)
 {
 	setEditable(false);
 
@@ -29,16 +29,6 @@ QComboBox(parent)
 ReferenceSelector::~ReferenceSelector()
 {
 
-}
-
-//-----------------------------------------------------------------------------
-// Function: ReferenceSelector::setTextColor()
-//-----------------------------------------------------------------------------
-void ReferenceSelector::setTextColor(QColor const& color)
-{
-    QPalette coloredPalette = palette();
-    coloredPalette.setColor(QPalette::Text, color);
-    setPalette(coloredPalette);
 }
 
 //-----------------------------------------------------------------------------
@@ -68,7 +58,7 @@ void ReferenceSelector::selectItem(QString const& itemName)
 	int index = findText(itemName);
     if (!itemName.isEmpty() && index == -1)
     {
-        setTextColor(Qt::red);
+        setTextColor(KactusColors::ERROR_COLOR);
 
         addItem(itemName);
         index = findText(itemName);
@@ -78,11 +68,11 @@ void ReferenceSelector::selectItem(QString const& itemName)
     }
     else if (!isEnabled())
     {
-        setTextColor(Qt::gray);
+        setTextColor(KactusColors::DISABLED_TEXT);
     }
     else
     {
-        setTextColor(Qt::black);
+        setTextColor(KactusColors::REGULAR_TEXT);
     }
 
     setCurrentIndex(index);
@@ -97,11 +87,11 @@ void ReferenceSelector::onIndexChange(int newIndex)
 {
     if (itemIcon(newIndex).isNull())
     {
-        setTextColor(Qt::black);
+        setTextColor(KactusColors::REGULAR_TEXT);
     }
     else
     {
-        setTextColor(Qt::red);
+        setTextColor(KactusColors::ERROR_COLOR);
     }
 
 	// find the text for the index
@@ -118,19 +108,16 @@ void ReferenceSelector::changeEvent(QEvent *currentEvent)
 
     if (currentEvent->type() == QEvent::EnabledChange)
     {
-        QPalette usedPalette = palette();
-        if (usedPalette.color(QPalette::Text) != Qt::red)
+        if (palette().color(QPalette::Text) != KactusColors::ERROR_COLOR)
         {
             if (isEnabled())
             {
-                usedPalette.setColor(QPalette::Text, Qt::black);
+                setTextColor(KactusColors::REGULAR_TEXT);
             }
             else
             {
-                usedPalette.setColor(QPalette::Text, Qt::gray);
+                setTextColor(KactusColors::DISABLED_TEXT);
             }
         }
-
-        setPalette(usedPalette);
     }
 }

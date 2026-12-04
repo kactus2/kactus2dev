@@ -603,7 +603,7 @@ void ConfigurableElementDelegate::paint(QPainter *painter, const QStyleOptionVie
     ChoiceCreatorDelegate::paint(painter, overrideOptions, index);
     
     QPen oldPen = painter->pen();
-    QPen newPen(Qt::lightGray);
+    QPen newPen(KactusColors::TABLE_GRIDLINE);
     newPen.setWidth(1);
     painter->setPen(newPen);
     

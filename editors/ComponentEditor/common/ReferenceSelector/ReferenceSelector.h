@@ -9,34 +9,27 @@
 #define REFERENCESELECTOR_H
 
 
-#include <QComboBox>
+#include <common/widgets/ThemedComboBox/ThemedComboBox.h>
 
 //-----------------------------------------------------------------------------
 //! Combo box to select a name reference.
 //-----------------------------------------------------------------------------
-class ReferenceSelector : public QComboBox
+class ReferenceSelector : public ThemedComboBox
 {
 	Q_OBJECT
 
 public:
 
-	/*! The constructor.
-	 *
-	 * \param component Pointer to the component that's memory maps are being selected.
-	 * \param parent Pointer to the owner of this editor.
-	 *
-	*/
-	ReferenceSelector(QWidget *parent);
+    /*!
+     *  The constructor.
+     *
+     *    @param [in] parent        Pointer to the owner of this editor.
+     *    @param [in] isMandatory   Whether the selector is a mandatory field.
+     */
+	ReferenceSelector(QWidget *parent, bool isMandatory = false);
 	
 	//! The destructor.
 	virtual ~ReferenceSelector();
-
-    /*!
-     *  Sets the color of the text of the current text.
-     *
-     *    @param [in] color   The color to set.
-     */
-    void setTextColor(QColor const& color);
 
 public slots:
 

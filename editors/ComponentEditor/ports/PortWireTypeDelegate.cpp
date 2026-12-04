@@ -18,6 +18,8 @@
 #include <IPXACTmodels/Component/Component.h>
 #include <IPXACTmodels/Component/View.h>
 
+#include <KactusAPI/include/KactusColors.h>
+
 #include <QLineEdit>
 #include <QCompleter>
 #include <QComboBox>
@@ -237,7 +239,7 @@ void PortWireTypeDelegate::paint(QPainter *painter, const QStyleOptionViewItem &
     QStyledItemDelegate::paint(painter, option, index);
 
     QPen oldPen = painter->pen();
-    QPen newPen(Qt::lightGray);
+    QPen newPen(KactusColors::TABLE_GRIDLINE);
     newPen.setWidth(1);
     painter->setPen(newPen);
 

@@ -15,7 +15,7 @@
 #include "ModeEditorBase.h"
 
 #include <IPXACTmodels/Component/BusInterface.h>
-#include <common/widgets/MandatoryComboBox/MandatoryComboBox.h>
+#include <common/widgets/ThemedComboBox/ThemedComboBox.h>
 
 #include <QComboBox>
 #include <QSharedPointer>
@@ -101,7 +101,7 @@ private:
 	LibraryInterface* libHandler_;
 
 	//! Select the group this interface belongs to.
-	MandatoryComboBox groupEditor_;
+	ThemedComboBox groupEditor_;
 };
 
 #endif // SYSTEM_MODE_EDITOR_H
