@@ -303,8 +303,15 @@ bool AllInstantiationsValidator::hasValidDesignRefs(QSharedPointer<Component> co
                 Q_ASSERT_X(library_, "AllInstantionsValidator::hasValidDesignRefs", "Library is null");
                 auto doc = library_->getModelReadOnly(VLNV(VLNV::DESIGNCONFIGURATION, designConfInst->getDesignConfigurationReference()->toString()));
                 auto designConf = doc.dynamicCast<DesignConfiguration const>();
-                foundDesignConfInst = designConfInst;
-                designConfDesignRef = designConf->getDesignRef().toString();
+                if (designConf != nullptr)
+                {
+                    foundDesignConfInst = designConfInst;
+                    designConfDesignRef = designConf->getDesignRef().toString();
+                }
+                else
+                {
+                    return false;
+                }
             }
         }
 
@@ -349,10 +356,14 @@ void AllInstantiationsValidator::findErrorsInDesignRefs(QVector<QString>& errors
         {
             auto designConfInst = Search::findByName(view->getDesignConfigurationInstantiationRef(), component->getDesignConfigurationInstantiations());
             if (designConfInst != nullptr)
-            {   
+            {
                 auto doc = library_->getModelReadOnly(VLNV(VLNV::DESIGNCONFIGURATION, designConfInst->getDesignConfigurationReference()->toString()));
-                auto designConf = doc.dynamicCast<DesignConfiguration const>();
-                designConfDesignRef = designConf->getDesignRef().toString();
+                // Error printing done by InstantiationsValidator
+                if (doc != nullptr)
+                {
+                    auto designConf = doc.dynamicCast<DesignConfiguration const>();
+                    designConfDesignRef = designConf->getDesignRef().toString();
+                }
             }
         }
 

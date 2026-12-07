@@ -339,10 +339,13 @@ bool DesignConfigurationInstantiationsModel::validateIndex(QModelIndex const& in
 {
     auto instantiation = instantiations_->at(index.row());
     
-    if (index.column() == DesignInstantiationsColumns::NAME &&
-        !validator_->hasValidName(instantiation->name()))
+    if (index.column() == DesignInstantiationsColumns::NAME)
     {
-        return false;
+        return validator_->hasValidName(instantiation->name());
+    }
+    else if (index.column() == DesignInstantiationsColumns::VLNV_REFERENCE)
+    {
+        return validator_->hasValidDesignConfigurationReference(instantiation);
     }
 
     return true;
