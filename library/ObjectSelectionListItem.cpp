@@ -9,17 +9,16 @@
 // List item for VLNVs and files.
 //-----------------------------------------------------------------------------
 
-// #include "ObjectExportListItem.h"
 #include "ObjectSelectionListItem.h"
 
 //-----------------------------------------------------------------------------
 // Function: ObjectSelectionListItem::ObjectSelectionListItem()
 //-----------------------------------------------------------------------------
-ObjectSelectionListItem::ObjectSelectionListItem(QIcon itemIcon, QString const& itemPath, bool isLocked,
-    VLNV vlnv):
-QListWidgetItem(itemIcon, itemPath),
+ObjectSelectionListItem::ObjectSelectionListItem(QIcon const& itemIcon, QString const& itemPath,
+    bool isLocked, VLNV const& vlnv):
 itemVlnv_(vlnv),
 itemPath_(itemPath),
+icon_(itemIcon),
 type_(VLNVOJBECT),
 locked_(isLocked)
 {
@@ -27,22 +26,6 @@ locked_(isLocked)
     {
         type_ = ObjectSelectionListItem::FILE;
     }
-
-    setCheckState(Qt::Checked);
-
-    setFlags(Qt::NoItemFlags);
-    if (!isLocked)
-    {
-        setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable);
-    }
-}
-
-//-----------------------------------------------------------------------------
-// Function: ObjectSelectionListItem::~ObjectSelectionListItem()
-//-----------------------------------------------------------------------------
-ObjectSelectionListItem::~ObjectSelectionListItem()
-{
-
 }
 
 //-----------------------------------------------------------------------------
@@ -75,4 +58,44 @@ ObjectSelectionListItem::ItemType ObjectSelectionListItem::getType() const
 bool ObjectSelectionListItem::itemIsLocked() const
 {
     return locked_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionListItem::getIcon()
+//-----------------------------------------------------------------------------
+QIcon ObjectSelectionListItem::getIcon() const
+{
+    return icon_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionListItem::isChecked()
+//-----------------------------------------------------------------------------
+bool ObjectSelectionListItem::isChecked() const
+{
+    return checked_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionListItem::setChecked()
+//-----------------------------------------------------------------------------
+void ObjectSelectionListItem::setChecked(bool checked)
+{
+    checked_ = checked;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionListItem::getWarning()
+//-----------------------------------------------------------------------------
+QString ObjectSelectionListItem::getWarning() const
+{
+    return warning_;
+}
+
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionListItem::setWarning()
+//-----------------------------------------------------------------------------
+void ObjectSelectionListItem::setWarning(QString const& warning)
+{
+    warning_ = warning;
 }

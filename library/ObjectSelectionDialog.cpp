@@ -11,10 +11,12 @@
 
 #include "ObjectSelectionDialog.h"
 
+#include "ObjectSelectionColumns.h"
 #include "ObjectSelectionListItem.h"
 
 #include <common/KactusUtils.h>
 
+#include <QHeaderView>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QIcon>
@@ -30,7 +32,8 @@ dialogIconPath_(iconPath),
 okButton_(okButtonText, this),
 cancelButton_(tr("Cancel"), this),
 checkAllBox_(tr("Select/deselect all"), this),
-itemList_(this),
+itemModel_(this),
+itemView_(this),
 busDefinitionIcon_(KactusUtils::getIconStyledToTheme(":icons/common/graphics/bus-def.png")),
 abstractionDefinition_(KactusUtils::getIconStyledToTheme(":icons/common/graphics/abs-def.png")),
 componentIcon_(KactusUtils::getIconStyledToTheme(":icons/common/graphics/hw-component.png")),
@@ -45,6 +48,23 @@ fileIcon_(":icons/common/graphics/file.png")
 {
     okButton_.setIcon(QIcon(okIconPath));
     checkAllBox_.setChecked(true);
+
+    itemView_.setModel(&itemModel_);
+    itemView_.setSelectionBehavior(QAbstractItemView::SelectRows);
+    itemView_.setSelectionMode(QAbstractItemView::SingleSelection);
+    itemView_.setEditTriggers(QAbstractItemView::NoEditTriggers);
+    itemView_.setShowGrid(false);
+    itemView_.setWordWrap(false);
+    itemView_.setTextElideMode(Qt::ElideRight);
+    itemView_.verticalHeader()->hide();
+
+    // Columns are resized only by the user. Text that does not fit is elided and shown in full
+    // in the tooltip.
+    itemView_.horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
+    itemView_.horizontalHeader()->setStretchLastSection(true);
+    itemView_.setColumnWidth(ObjectSelectionColumns::ITEM, sizeHint().width() / 2);
+
+    itemView_.setColumnHidden(ObjectSelectionColumns::WARNING, true);
 
     setWindowTitle(windowTitle);
     connectSignals();
@@ -66,8 +86,8 @@ void ObjectSelectionDialog::connectSignals()
     connect(&okButton_, SIGNAL(clicked(bool)), this, SLOT(accept()), Qt::UniqueConnection);
     connect(&cancelButton_, SIGNAL(clicked(bool)), this, SLOT(reject()), Qt::UniqueConnection);
     connect(&checkAllBox_, SIGNAL(stateChanged(int)), this, SLOT(onCheckAllChanged(int)), Qt::UniqueConnection);
-    connect(&itemList_, SIGNAL(itemClicked(QListWidgetItem*)),
-        this, SLOT(onItemClicked(QListWidgetItem*)), Qt::UniqueConnection);
+    connect(&itemView_, &QTableView::clicked,
+        this, &ObjectSelectionDialog::onItemClicked, Qt::UniqueConnection);
 }
 
 //-----------------------------------------------------------------------------
@@ -83,30 +103,7 @@ QSize ObjectSelectionDialog::sizeHint() const
 //-----------------------------------------------------------------------------
 void ObjectSelectionDialog::createItem(const QString& path, const VLNV& vlnv, bool locked)
 {
-    if (!itemExistsInList(path, vlnv))
-    {
-        QIcon usedIcon = getUsedIcon(vlnv);
-
-        ObjectSelectionListItem* newItem = new ObjectSelectionListItem(usedIcon, path, locked, vlnv);
-        itemList_.addItem(newItem);
-    }
-}
-
-//-----------------------------------------------------------------------------
-// Function: ObjectSelectionDialog::itemExistsInList()
-//-----------------------------------------------------------------------------
-bool ObjectSelectionDialog::itemExistsInList(QString const& itemPath, VLNV const& itemVLNV) const
-{
-    for (int i = 0; i < itemList_.count(); ++i)
-    {
-        ObjectSelectionListItem* listItem = dynamic_cast<ObjectSelectionListItem*>(itemList_.item(i));
-        if (listItem && listItem->getPath() == itemPath && listItem->getVLNV() == itemVLNV)
-        {
-            return true;
-        }
-    }
-
-    return false;
+    itemModel_.addItem(getUsedIcon(vlnv), path, vlnv, locked);
 }
 
 //-----------------------------------------------------------------------------
@@ -168,59 +165,40 @@ QIcon ObjectSelectionDialog::getUsedIcon(const VLNV& itemVLNV) const
 //-----------------------------------------------------------------------------
 void ObjectSelectionDialog::onCheckAllChanged(int checkAllState)
 {
-    Qt::CheckState newCheckState = Qt::Checked;
-    if (checkAllState == Qt::Unchecked)
-    {
-        newCheckState = Qt::Unchecked;
-    }
-
-    for (int listIndex = 0; listIndex < itemList_.count(); ++listIndex)
-    {
-        ObjectSelectionListItem* listItem = dynamic_cast<ObjectSelectionListItem*>(itemList_.item(listIndex));
-        if (listItem && !listItem->itemIsLocked())
-        {
-            listItem->setCheckState(newCheckState);
-        }
-    }
+    itemModel_.setAllChecked(checkAllState != Qt::Unchecked);
 }
 
 //-----------------------------------------------------------------------------
 // Function: ObjectSelectionDialog::onItemClicked()
 //-----------------------------------------------------------------------------
-void ObjectSelectionDialog::onItemClicked(QListWidgetItem* currentItem)
+void ObjectSelectionDialog::onItemClicked(QModelIndex const& index)
 {
-    ObjectSelectionListItem* listItem = dynamic_cast<ObjectSelectionListItem*>(currentItem);
-    if (listItem && !listItem->itemIsLocked())
-    {
-        Qt::CheckState currentItemCheckState = listItem->checkState();
-        if (currentItemCheckState == Qt::Checked)
-        {
-            listItem->setCheckState(Qt::Unchecked);
-        }
-        else
-        {
-            listItem->setCheckState(Qt::Checked);
-        }
-    }
+    itemModel_.toggleItem(index);
 }
 
 //-----------------------------------------------------------------------------
-// Function: ObjectSelectionDialog::getItemsToExport()
+// Function: ObjectSelectionDialog::getSelectedItems()
 //-----------------------------------------------------------------------------
 QVector<ObjectSelectionListItem*> ObjectSelectionDialog::getSelectedItems() const
 {
-    QVector<ObjectSelectionListItem*> exportedItems;
+    return itemModel_.getSelectedItems();
+}
 
-    for (int listIndex = 0; listIndex < itemList_.count(); ++listIndex)
-    {
-        ObjectSelectionListItem* exportItem = dynamic_cast<ObjectSelectionListItem*>(itemList_.item(listIndex));
-        if (exportItem && exportItem->checkState() == Qt::Checked)
-        {
-            exportedItems.append(exportItem);
-        }
-    }
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionDialog::getItems()
+//-----------------------------------------------------------------------------
+QList<ObjectSelectionListItem*> ObjectSelectionDialog::getItems() const
+{
+    return itemModel_.getItems();
+}
 
-    return exportedItems;
+//-----------------------------------------------------------------------------
+// Function: ObjectSelectionDialog::setItemWarning()
+//-----------------------------------------------------------------------------
+void ObjectSelectionDialog::setItemWarning(VLNV const& vlnv, QString const& warning)
+{
+    itemModel_.setItemWarning(vlnv, warning);
+    itemView_.setColumnHidden(ObjectSelectionColumns::WARNING, !itemModel_.hasWarnings());
 }
 
 //-----------------------------------------------------------------------------
@@ -282,9 +260,9 @@ QHBoxLayout* ObjectSelectionDialog::setupButtonLayout()
 }
 
 //-----------------------------------------------------------------------------
-// Function: ObjectSelectionDialog::getItemList()
+// Function: ObjectSelectionDialog::getItemView()
 //-----------------------------------------------------------------------------
-QListWidget* ObjectSelectionDialog::getItemList()
+QTableView* ObjectSelectionDialog::getItemView()
 {
-    return &itemList_;
+    return &itemView_;
 }

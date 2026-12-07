@@ -154,6 +154,16 @@ private:
     //! Sets the widget layout.
     void setupLayout();
 
+    /*!
+     *  Find the documents that reference the given document and are not being removed.
+     *
+     *    @param [in] vlnv            The document whose referencing documents are searched.
+     *    @param [in] removedVLNVs    The documents being removed. These are not reported.
+     *
+     *    @return The referencing documents that are not being removed.
+     */
+    QList<VLNV> findRemainingOwners(VLNV const& vlnv, QList<VLNV> const& removedVLNVs) const;
+
     //-----------------------------------------------------------------------------
     //! Data
     //-----------------------------------------------------------------------------

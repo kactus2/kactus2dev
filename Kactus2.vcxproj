@@ -964,6 +964,7 @@ CreateHelp
     <ClCompile Include="library\objectremovedialog.cpp" />
     <ClCompile Include="library\ObjectSelectionDialog.cpp" />
     <ClCompile Include="library\ObjectSelectionListItem.cpp" />
+    <ClCompile Include="library\ObjectSelectionModel.cpp" />
     <ClCompile Include="library\TableViewDialog.cpp" />
     <ClCompile Include="library\VLNVDialer\FilterGroup.cpp" />
     <ClCompile Include="library\VLNVDialer\filterwidget.cpp" />
@@ -2243,8 +2244,11 @@ CreateHelp
     </QtMoc>
     <QtMoc Include="library\ObjectSelectionDialog.h">
     </QtMoc>
+    <QtMoc Include="library\ObjectSelectionModel.h">
+    </QtMoc>
     <QtMoc Include="library\ObjectExportDialog.h">
     </QtMoc>
+    <ClInclude Include="library\ObjectSelectionColumns.h" />
     <ClInclude Include="library\ObjectSelectionListItem.h" />
     <ClInclude Include="library\TableViewDialog.h" />
     <QtMoc Include="library\VLNVDialer\filterwidget.h">

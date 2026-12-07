@@ -134,6 +134,6 @@ void ObjectExportDialog::setupLayout()
     QVBoxLayout* overallLayout = new QVBoxLayout(this);
     overallLayout->addWidget(introWidget);
     overallLayout->addLayout(folderBrowseLayout, 0);
-    overallLayout->addWidget(getItemList(), 1);
+    overallLayout->addWidget(getItemView(), 1);
     overallLayout->addLayout(buttonLayout, 0);
 }

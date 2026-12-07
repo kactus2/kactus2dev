@@ -3049,6 +3049,9 @@
     <ClCompile Include="library\ObjectSelectionListItem.cpp">
       <Filter>Source Files\library\VLNVDialer</Filter>
     </ClCompile>
+    <ClCompile Include="library\ObjectSelectionModel.cpp">
+      <Filter>Source Files\library</Filter>
+    </ClCompile>
     <ClCompile Include="library\LibraryItemSelectionFactory.cpp">
       <Filter>Source Files\library</Filter>
     </ClCompile>
@@ -5123,6 +5126,9 @@
     <QtMoc Include="library\ObjectSelectionDialog.h">
       <Filter>Header Files\library</Filter>
     </QtMoc>
+    <QtMoc Include="library\ObjectSelectionModel.h">
+      <Filter>Header Files\library</Filter>
+    </QtMoc>
     <QtMoc Include="library\ItemExporter.h">
       <Filter>Header Files\library</Filter>
     </QtMoc>
@@ -5772,6 +5778,9 @@
     </ClInclude>
     <ClInclude Include="editors\ComponentEditor\memoryMaps\SubspaceMapColumns.h">
       <Filter>Header Files\editors\ComponentEditor\memoryMaps</Filter>
+    </ClInclude>
+    <ClInclude Include="library\ObjectSelectionColumns.h">
+      <Filter>Header Files\library</Filter>
     </ClInclude>
     <ClInclude Include="library\ObjectSelectionListItem.h">
       <Filter>Header Files\library</Filter>

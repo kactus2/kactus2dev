@@ -37,6 +37,13 @@ public:
      */
 	virtual ~ObjectRemoveDialog();
 
+public slots:
+
+    /*!
+     *  Accepts the dialog. If any of the checked items has a warning, asks the user to confirm first.
+     */
+    void accept() override;
+
 protected:
 
     /*!

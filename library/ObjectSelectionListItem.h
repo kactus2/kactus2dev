@@ -15,12 +15,12 @@
 #include <IPXACTmodels/common/VLNV.h>
 
 #include <QIcon>
-#include <QListWidgetItem>
+#include <QString>
 
 //-----------------------------------------------------------------------------
 //! List item for VLNVs and files.
 //-----------------------------------------------------------------------------
-class ObjectSelectionListItem : public QListWidgetItem
+class ObjectSelectionListItem
 {
 
 public:
@@ -41,12 +41,15 @@ public:
      *    @param [in] vlnv        VLNV associated with the item.
 	 *
      */
-    ObjectSelectionListItem(QIcon itemIcon, QString const& itemPath, bool isLocked, VLNV vlnv = VLNV());
+    ObjectSelectionListItem(QIcon const& itemIcon, QString const& itemPath, bool isLocked,
+        VLNV const& vlnv = VLNV());
 
-	/*!
-     *  The destructor.
-     */
-    virtual ~ObjectSelectionListItem();
+	//! The destructor.
+    ~ObjectSelectionListItem() = default;
+
+    //! No copying. No assignment.
+    ObjectSelectionListItem(const ObjectSelectionListItem& other) = delete;
+    ObjectSelectionListItem& operator=(const ObjectSelectionListItem& other) = delete;
 
     /*!
      *  Get the VLNV associated with the item.
@@ -76,11 +79,42 @@ public:
      */
     bool itemIsLocked() const;
 
-private:
+    /*!
+     *  Get the icon of the item.
+     *
+     *    @return The icon used by the item.
+     */
+    QIcon getIcon() const;
 
-    //! No copying. No assignment.
-    ObjectSelectionListItem(const ObjectSelectionListItem& other);
-    ObjectSelectionListItem& operator=(const ObjectSelectionListItem& other);
+    /*!
+     *  Check if the item is checked.
+     *
+     *    @return True, if the item is checked, false otherwise.
+     */
+    bool isChecked() const;
+
+    /*!
+     *  Set the check state of the item.
+     *
+     *    @param [in] checked     The new check state.
+     */
+    void setChecked(bool checked);
+
+    /*!
+     *  Get the warning shown for the item.
+     *
+     *    @return The warning text, or an empty string if there is no warning.
+     */
+    QString getWarning() const;
+
+    /*!
+     *  Set the warning shown for the item.
+     *
+     *    @param [in] warning     The new warning text.
+     */
+    void setWarning(QString const& warning);
+
+private:
 
     //-----------------------------------------------------------------------------
     // Data.
@@ -92,11 +126,20 @@ private:
     //! File path of the item.
     QString itemPath_;
 
+    //! Icon of the item.
+    QIcon icon_;
+
     //! Type of the item.
     ObjectSelectionListItem::ItemType type_;
 
     //! Lock status of the item.
     bool locked_;
+
+    //! Check status of the item.
+    bool checked_ = true;
+
+    //! Warning shown for the item.
+    QString warning_;
 };
 
 #endif // OBJECTSELECTIONLISTITEM_H

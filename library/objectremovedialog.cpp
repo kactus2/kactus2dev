@@ -11,6 +11,11 @@
 
 #include "objectremovedialog.h"
 
+#include "ObjectSelectionListItem.h"
+
+#include <QMessageBox>
+#include <QStringList>
+
 //-----------------------------------------------------------------------------
 // Function: objectremovedialog::ObjectRemoveDialog()
 //-----------------------------------------------------------------------------
@@ -32,6 +37,38 @@ ObjectRemoveDialog::~ObjectRemoveDialog()
 }
 
 //-----------------------------------------------------------------------------
+// Function: objectremovedialog::accept()
+//-----------------------------------------------------------------------------
+void ObjectRemoveDialog::accept()
+{
+    QStringList itemsWithWarnings;
+    for (ObjectSelectionListItem const* item : getSelectedItems())
+    {
+        if (item->getWarning().isEmpty() == false)
+        {
+            itemsWithWarnings.append(item->getPath() + QStringLiteral(": ") + item->getWarning());
+        }
+    }
+
+    if (itemsWithWarnings.isEmpty() == false)
+    {
+        QMessageBox confirmBox(QMessageBox::Warning, tr("Confirm delete"),
+            tr("Some of the selected items are referenced by other documents. Deleting them will leave "
+                "those references broken.\n\nDelete the selected items anyway?"),
+            QMessageBox::Yes | QMessageBox::No, this);
+        confirmBox.setDefaultButton(QMessageBox::No);
+        confirmBox.setDetailedText(itemsWithWarnings.join(QStringLiteral("\n")));
+
+        if (confirmBox.exec() != QMessageBox::Yes)
+        {
+            return;
+        }
+    }
+
+    ObjectSelectionDialog::accept();
+}
+
+//-----------------------------------------------------------------------------
 // Function: objectremovedialog::setupLayout()
 //-----------------------------------------------------------------------------
 void ObjectRemoveDialog::setupLayout()
@@ -42,6 +79,6 @@ void ObjectRemoveDialog::setupLayout()
 
     QVBoxLayout* overallLayout = new QVBoxLayout(this);
     overallLayout->addWidget(introWidget);
-    overallLayout->addWidget(getItemList(), 1);
+    overallLayout->addWidget(getItemView(), 1);
     overallLayout->addLayout(setupButtonLayout());
 }

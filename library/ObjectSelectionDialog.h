@@ -12,16 +12,16 @@
 #ifndef OBJECTSELECTIONDIALOG_H
 #define OBJECTSELECTIONDIALOG_H
 
-#include <IPXACTmodels/common/VLNV.h>
+#include "ObjectSelectionModel.h"
 
-#include <KactusAPI/KactusAPIGlobal.h>
+#include <IPXACTmodels/common/VLNV.h>
 
 #include <QDialog>
 #include <QPushButton>
 #include <QLineEdit>
 #include <QSize>
 #include <QCheckBox>
-#include <QListWidget>
+#include <QTableView>
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -57,7 +57,7 @@ public:
     virtual ~ObjectSelectionDialog();
 
     /*!
-     *  Create a list widget item for the dialog.
+     *  Create an item for the dialog.
      *
      *    @param [in] path    Location path of the item file.
      *    @param [in] vlnv    VLNV of the item.
@@ -79,6 +79,22 @@ public:
      */
     QVector<ObjectSelectionListItem*> getSelectedItems() const;
 
+    /*!
+     *  Get all the items in the dialog, checked or not.
+     *
+     *    @return All the items. The dialog keeps the ownership of the items.
+     */
+    QList<ObjectSelectionListItem*> getItems() const;
+
+    /*!
+     *  Set the warning shown for the item with the given VLNV. The warning column is shown only when
+     *  at least one item has a warning.
+     *
+     *    @param [in] vlnv        VLNV of the item.
+     *    @param [in] warning     The warning text. An empty text clears the warning.
+     */
+    void setItemWarning(VLNV const& vlnv, QString const& warning);
+
 private slots:
 
     /*!
@@ -89,11 +105,11 @@ private slots:
     void onCheckAllChanged(int checkAllState);
 
     /*!
-     *  [Description].
+     *  Toggles the check state of the clicked item.
      *
-     *    @param [in] currentItem   [Description].
+     *    @param [in] index   Index of the clicked item.
      */
-    void onItemClicked(QListWidgetItem* currentItem);
+    void onItemClicked(QModelIndex const& index);
 
 protected:
 
@@ -130,11 +146,11 @@ protected:
     QHBoxLayout* setupButtonLayout();
 
     /*!
-     *  Get the list widget containing the selectable items.
+     *  Get the view containing the selectable items.
      *
-     *    @return The list widget containing the selectable items.
+     *    @return The view containing the selectable items.
      */
-    QListWidget* getItemList();
+    QTableView* getItemView();
     
     /*!
      *  Setup the dialog layout.
@@ -156,16 +172,6 @@ private:
      */
     QIcon getUsedIcon(const VLNV& itemVLNV) const;
 
-    /*!
-     *  Check if an item exists in the list.
-     *
-     *    @param [in] itemPath    Path of the selected item.
-     *    @param [in] itemVLNV    VLNV of the selected item.
-     *
-     *    @return True, if the item exists in the list, false otherwise.
-     */
-    bool itemExistsInList(QString const& itemPath, VLNV const& itemVLNV) const;
-
     //-----------------------------------------------------------------------------
     // Data.
     //-----------------------------------------------------------------------------
@@ -182,8 +188,11 @@ private:
 	//! Check box to select/deselect all items.
     QCheckBox checkAllBox_;
 
-    //! List containing the items of the selection dialog.
-    QListWidget itemList_;
+    //! Model containing the items of the selection dialog.
+    ObjectSelectionModel itemModel_;
+
+    //! View showing the items of the selection dialog.
+    QTableView itemView_;
 
     //! Icon used by bus definitions.
     QIcon busDefinitionIcon_;

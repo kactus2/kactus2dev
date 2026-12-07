@@ -219,6 +219,7 @@ HEADERS += ./common/widgets/instanceWidgets/InstanceWidgets.h \
     ./Plugins/PluginSystem/GeneratorPlugin/AddToFilesetWidget.h \
     ./library/LibraryItemSelectionFactory.h \
     ./library/LibraryUtils.h \
+    ./library/ObjectSelectionColumns.h \
     ./library/ObjectSelectionListItem.h \
     ./library/TableViewDialog.h \
     ./library/LibraryFilter.h \
@@ -232,6 +233,7 @@ HEADERS += ./common/widgets/instanceWidgets/InstanceWidgets.h \
     ./library/HierarchyModel.h \
     ./library/objectremovedialog.h \
     ./library/ObjectSelectionDialog.h \
+    ./library/ObjectSelectionModel.h \
     ./library/ObjectExportDialog.h \
     ./library/VLNVDialer/filterwidget.h \
     ./library/VLNVDialer/firmnessgroup.h \
@@ -1119,6 +1121,7 @@ SOURCES += ./editors/ComponentEditor/busInterfaces/general/MasterModeEditor.cpp 
     ./library/TableViewDialog.cpp \
     ./library/ObjectSelectionDialog.cpp \
     ./library/ObjectSelectionListItem.cpp \
+    ./library/ObjectSelectionModel.cpp \
     ./library/VLNVDialer/FilterGroup.cpp \
     ./library/VLNVDialer/filterwidget.cpp \
     ./library/VLNVDialer/firmnessgroup.cpp \

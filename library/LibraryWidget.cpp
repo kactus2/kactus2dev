@@ -25,6 +25,9 @@
 #include <common/KactusUtils.h>
 #include <common/dialogs/newObjectDialog/newobjectdialog.h>
 
+#include <IPXACTmodels/Component/Component.h>
+#include <IPXACTmodels/DesignConfiguration/DesignConfiguration.h>
+
 #include "HierarchyView/hierarchywidget.h"
 
 #include "VLNVDialer/vlnvdialer.h"
@@ -281,6 +284,33 @@ void LibraryWidget::onRemoveVLNV(const QList<VLNV> vlnvs)
     ObjectRemoveDialog removeDialog(this);
     LibraryItemSelectionFactory::constructItemsForSelectionDialog(library_, &removeDialog, vlnvs);
 
+    // Warn about documents that are referenced by documents that are not in the dialog.
+    QList<VLNV> dialogVLNVs;
+    for (ObjectSelectionListItem const* item : removeDialog.getItems())
+    {
+        if (item->getType() == ObjectSelectionListItem::VLNVOJBECT)
+        {
+            dialogVLNVs.append(item->getVLNV());
+        }
+    }
+
+    for (VLNV const& vlnv : dialogVLNVs)
+    {
+        QList<VLNV> owners = findRemainingOwners(vlnv, dialogVLNVs);
+        if (owners.isEmpty() == false)
+        {
+            QStringList ownerNames;
+            for (VLNV const& owner : owners)
+            {
+                ownerNames.append(owner.toString());
+            }
+
+            
+            removeDialog.setItemWarning(vlnv,
+                tr("Referenced by %1").arg(ownerNames.join(QStringLiteral(", "))));
+        }
+    }
+
     if (removeDialog.exec() == QDialog::Rejected)
     {
         return;
@@ -314,6 +344,44 @@ void LibraryWidget::onRemoveVLNV(const QList<VLNV> vlnvs)
            emit errorMessage(tr("File %1 could not be removed from the file system.").arg(path));
         }
     }
+}
+
+//-----------------------------------------------------------------------------
+// Function: LibraryWidget::findRemainingOwners()
+//-----------------------------------------------------------------------------
+QList<VLNV> LibraryWidget::findRemainingOwners(VLNV const& vlnv, QList<VLNV> const& removedVLNVs) const
+{
+    QList<VLNV> owners;
+
+    if (library_->getDocumentType(vlnv) == VLNV::DESIGNCONFIGURATION)
+    {
+        // Design configurations are not in the hierarchy model. Check which owners of the configured
+        // design reference the design through this configuration.
+        auto configuration = library_->getModelReadOnly(vlnv).dynamicCast<DesignConfiguration const>();
+        if (configuration)
+        {
+            QList<VLNV> designOwners;
+            library_->getOwners(designOwners, configuration->getDesignRef());
+
+            for (VLNV const& owner : designOwners)
+            {
+                auto component = library_->getModelReadOnly(owner).dynamicCast<Component const>();
+                if (component && component->getHierRefs().contains(vlnv))
+                {
+                    owners.append(owner);
+                }
+            }
+        }
+    }
+    else
+    {
+        library_->getOwners(owners, vlnv);
+    }
+
+    owners.erase(std::remove_if(owners.begin(), owners.end(),
+        [&removedVLNVs](VLNV const& owner) { return removedVLNVs.contains(owner); }), owners.end());
+
+    return owners;
 }
 
 //-----------------------------------------------------------------------------
