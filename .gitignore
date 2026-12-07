@@ -5,12 +5,32 @@ tests/**/*.vcxproj.user
 tests/**/debug/
 tests/**/.vs
 tests/**/release
+tests/**/*.dts
+tests/**/*.png
+# don't include generated test binaries
+tests/**/tst_*
+# do include test sources
+!tests/**/tst_*.*
 
 Plugins/**/Debug
 Plugins/**/Release
 Plugins/**/x64
 Plugins/**/*.vcxproj.user
 
+# these are generated for each build
+Administrative/releaseFiles/kactus2.desktop
+Administrative/releaseFiles/Kactus2.ini
+
+executable/kactus2d
+executable/kactus2
+executable/**/*.exe
+executable/**/*.dll
+*.ilk
+*.exp
+*.lib
+
+.qtcreator/
+.vscode
 x64/
 KactusAPI/x64/
 IPXACTmodels/x64/
@@ -20,8 +40,19 @@ GeneratedFiles/
 .vs
 .qtc_clangd
 
+.qmake.stash
 moc_*
 *.o
 *.obj
 *.tlog
 *.o
+*.so
+*.so.*
+*.qch
+*.qhc
+PythonAPI/PythonAPI_wrap.cxx
+PythonAPI/pythonAPI.py
+
+Makefile
+Makefile.*
+target_wrapper.sh
