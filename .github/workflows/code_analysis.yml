@@ -10,22 +10,22 @@ jobs:
     steps:
     - uses: actions/checkout@v2
     - name: Install Qt
-      uses: jurplel/install-qt-action@v2
+      uses: jurplel/install-qt-action@v4
       with:
         version: 6.6.2
-    - name: Setup sonar-scanner
-      uses: Warchant/setup-sonar-scanner@v3
-      with:
-        # Sonar-scanner version
-        version: 4.2.0.1873
-    - name: Setup build wrapper for sonar-scanner
-      run: |
-        wget https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip
-        unzip build-wrapper-linux-x86
+    # - name: Setup sonar-scanner
+    #   uses: Warchant/setup-sonar-scanner@v3
+    #   with:
+    #     # Sonar-scanner version
+    #     version: 4.2.0.1873
+    # - name: Setup build wrapper for sonar-scanner
+    #   run: |
+    #     wget https://sonarcloud.io/static/cpp/build-wrapper-linux-x86.zip
+    #     unzip build-wrapper-linux-x86
     - name: Configure build
       run: ./configure
     - name: Build sources
-      run: build-wrapper-linux-x86/build-wrapper-linux-x86-64 --out-dir bw-output make -j4
+      run: make -j4
     - name: Install shared libraries
       run: |
         sudo make -j 4 -C IPXACTmodels install
