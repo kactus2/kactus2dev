@@ -19,6 +19,7 @@
 #include <KactusAPI/include/IPXactSystemVerilogParser.h>
 
 #include <KactusAPI/include/ComponentParameterFinder.h>
+#include <KactusAPI/include/KactusColors.h>
 
 #include <editors/ComponentEditor/parameters/ComponentParameterModel.h>
 
@@ -272,7 +273,7 @@ void tst_ExpressionEditor::testExpressionInitialization()
     QFETCH(QString, parameterId);
     QFETCH(QString, expression);
     QFETCH(QString, expectedDisplayText);
-    QFETCH(Qt::GlobalColor, expectedColor);
+    QFETCH(QColor, expectedColor);
 
     QSharedPointer<Parameter> testParameter(new Parameter());
     testParameter->setName(parameterName);
@@ -305,34 +306,34 @@ void tst_ExpressionEditor::testExpressionInitialization_data()
     QTest::addColumn<QString>("parameterId");
     QTest::addColumn<QString>("expression");
     QTest::addColumn<QString>("expectedDisplayText");
-    QTest::addColumn<Qt::GlobalColor>("expectedColor");
+    QTest::addColumn<QColor>("expectedColor");
 
     QTest::newRow("Parameter id is replaced with name and shown in darkGreen") << "testParameter" << "id" 
-        << "id" << "testParameter" << Qt::darkGreen;
+        << "id" << "testParameter" << QColor(KactusColors::KACTUS_GREEN);
 
     QTest::newRow("Parameter id can be uuid") << "testParameter" << "uuid_12345678_90ab_cdef_ffff_abcdef000000" 
-        << "uuid_12345678_90ab_cdef_ffff_abcdef000000" << "testParameter" << Qt::darkGreen;
+        << "uuid_12345678_90ab_cdef_ffff_abcdef000000" << "testParameter" << QColor(KactusColors::KACTUS_GREEN);
 
     QTest::newRow("Constant is written in black") << "testParameter" << "id" 
-        << "1" << "1" << Qt::black;
+        << "1" << "1" << QColor(Qt::black);
 
     QTest::newRow("Constant with size and base is written in black") << "testParameter" << "id" 
-        << "8'hFF" << "8'hFF" << Qt::black;
+        << "8'hFF" << "8'hFF" << QColor(Qt::black);
 
     QTest::newRow("String is written in black") << "testParameter" << "id" 
-        << "\"testParameter\"" << "\"testParameter\"" << Qt::black;
+        << "\"testParameter\"" << "\"testParameter\"" << QColor(Qt::black);
 
     QTest::newRow("Operator is shown in black") << "testParameter" << "id" 
-        << "+" << "+" << Qt::black;
+        << "+" << "+" << QColor(Qt::black);
 
     QTest::newRow("Non-referencing word is shown in red") << "testParameter" << "id" 
-        << "nonReferencing" << "nonReferencing" << Qt::red;
+        << "nonReferencing" << "nonReferencing" << QColor(Qt::red);
 
     QTest::newRow("Parameter id is not replaced if part of other word") << "testParameter" << "id" 
-        << "pid + 1" << "pid + 1" << Qt::black;
+        << "pid + 1" << "pid + 1" << QColor(Qt::black);
 
     QTest::newRow("Math function is shown in black") << "testParameter" << "id"
-        << "$pow" << "$pow" << Qt::black;
+        << "$pow" << "$pow" << QColor(Qt::black);
 }
 
 //-----------------------------------------------------------------------------
@@ -628,7 +629,7 @@ void tst_ExpressionEditor::testAutomaticCompletionForSingleOption()
 
     QTextCursor cursor = editor->textCursor();
     cursor.movePosition(QTextCursor::PreviousCharacter);
-    QCOMPARE(cursor.charFormat().foreground().color(), Qt::darkGreen);
+    QCOMPARE(cursor.charFormat().foreground().color(), KactusColors::KACTUS_GREEN);
 
     editor->setExpression("");
 
@@ -667,7 +668,7 @@ void tst_ExpressionEditor::testColorsAreSetWhenWritingText()
     QTest::keyClick(editor->completer()->popup(), Qt::Key_Return);
 
     QCOMPARE(editor->getExpression(), QString("id"));
-    QCOMPARE(editor->textCursor().charFormat().foreground().color(), Qt::darkGreen);
+    QCOMPARE(editor->textCursor().charFormat().foreground().color(), KactusColors::KACTUS_GREEN);
 
     QTest::keyClicks(editor, "+");
 
@@ -691,7 +692,7 @@ void tst_ExpressionEditor::testColorsAreSetWhenWritingText()
 
     QTextCursor cursor = editor->textCursor();
     cursor.movePosition(QTextCursor::PreviousCharacter);
-    QCOMPARE(cursor.charFormat().foreground().color(), Qt::darkGreen);
+    QCOMPARE(cursor.charFormat().foreground().color(), KactusColors::KACTUS_GREEN);
 
     QTest::keyClicks(editor, "+ \"text\"");
 
@@ -729,7 +730,7 @@ void tst_ExpressionEditor::testColorsAreSetWhenRemovingText()
     QTest::keyClick(editor->completer()->popup(), Qt::Key_Return);
 
     QCOMPARE(editor->getExpression(), QString("id"));
-    QCOMPARE(editor->textCursor().charFormat().foreground().color(), Qt::darkGreen);
+    QCOMPARE(editor->textCursor().charFormat().foreground().color(), KactusColors::KACTUS_GREEN);
 
     QTest::keyClick(editor, Qt::Key_Backspace);
 

@@ -23,7 +23,7 @@ MAKE_TESTARGS.value = "-platform offscreen"
 CONFIG(debug, debug|release) {
     # debug mode
     LIBS += \
-        -L../../executable -lIPXACTmodelsd
+        -L../../executable -lIPXACTmodelsd -lKactusAPId
 
     MOC_DIR += ./GeneratedFiles/Debug
     DESTDIR += Debug
@@ -32,7 +32,7 @@ CONFIG(debug, debug|release) {
 } else {
     # release mode
     LIBS += \
-        -L../../executable -lIPXACTmodels
+        -L../../executable -lIPXACTmodels -lKactusAPI
 
     MOC_DIR += ./GeneratedFiles/Release
     DESTDIR += Release

@@ -5,8 +5,11 @@
 HEADERS += ../../mainwindow/SaveHierarchy/SaveAsItem.h \
     ../../mainwindow/SaveHierarchy/HierarchicalSaveBuildStrategy.h \
     ../MockObjects/LibraryMock.h \
-    ../../mainwindow/SaveHierarchy/HierarchicalSaveColumns.h
+    ../../mainwindow/SaveHierarchy/HierarchicalSaveColumns.h \
+    ../../common/KactusUtils.h
 SOURCES += ../../mainwindow/SaveHierarchy/HierarchicalSaveBuildStrategy.cpp \
     ../MockObjects/LibraryMock.cpp \
     ../../mainwindow/SaveHierarchy/SaveAsItem.cpp \
+    ../../common/KactusUtils.cpp \
     ./tst_HierarchicalSaveBuildStrategy.cpp
+
